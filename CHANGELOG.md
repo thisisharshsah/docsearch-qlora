@@ -10,6 +10,7 @@ line under Unreleased; a release moves those lines under a new version heading.
 
 ### Added
 
+- Midpoint checkpoint report (`docs/reports/midpoint/`): source script, Word file and PDF.
 - FiQA BEIR loader (`docsearch.data`), evaluation harness on `ir_measures` (nDCG@10, R@100,
   MRR@10), BM25 retrieval with a NumPy/SciPy Lucene-formula backend and a Pyserini backend, TREC
   run files, and BM25 hard-negative training groups (`scripts/build_training_data.py`); FiQA test

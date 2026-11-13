@@ -24,7 +24,7 @@ configs/            YAML configs: datasets, models, training, benchmark
 scripts/            CLIs: retrieve_bm25, evaluate, build_training_data, train, rerank, benchmark
 slurm/              NYU HPC job templates (A100 training, L4 benchmarking)
 tests/              unit and integration tests
-docs/               architecture, experiment protocol, HPC guide
+docs/               architecture, experiment protocol, HPC guide, reports
 notebooks/          exploration
 data/ checkpoints/ results/   local artifacts (gitignored)
 ```
