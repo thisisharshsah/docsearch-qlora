@@ -37,9 +37,7 @@ make install        # editable install with dev extras + pre-commit hooks
 cp .env.example .env
 # on the cluster: pip install -e ".[dev,gpu,pyserini]"
 
-# FiQA data (BEIR layout) into data/raw/fiqa
-curl -L https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/fiqa.zip -o data/fiqa.zip
-unzip -q data/fiqa.zip -d data/raw
+make data           # download FiQA, verify sha256 checksums, extract to data/raw/fiqa
 
 python scripts/retrieve_bm25.py --dataset configs/datasets/fiqa.yaml --split train --split dev --split test
 python scripts/evaluate.py --dataset configs/datasets/fiqa.yaml --run results/runs/fiqa/bm25_native_test.trec

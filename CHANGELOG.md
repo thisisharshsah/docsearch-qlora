@@ -10,6 +10,7 @@ line under Unreleased; a release moves those lines under a new version heading.
 
 ### Added
 
+- `make data` / `scripts/download_data.py`: idempotent FiQA download with sha256 checks of the zip and every extracted file; datasets stay out of git (T08).
 - Midpoint checkpoint report (`docs/reports/midpoint/`): source script, Word file and PDF.
 - FiQA BEIR loader (`docsearch.data`), evaluation harness on `ir_measures` (nDCG@10, R@100,
   MRR@10), BM25 retrieval with a NumPy/SciPy Lucene-formula backend and a Pyserini backend, TREC
