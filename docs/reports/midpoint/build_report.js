@@ -6,7 +6,7 @@ const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthT
 const FONT = "Times New Roman", SZ = 24; // 12pt
 const M = 1080; // 0.75" margins
 const W = 12240 - 2 * M;
-const LINE = 288; // 1.2 line spacing
+const LINE = 276; // 1.15 line spacing
 const r = (t, o = {}) => new TextRun({ text: t, font: FONT, size: SZ, ...o });
 const P = (runs, o = {}) => new Paragraph({ children: Array.isArray(runs) ? runs : [r(runs)],
   alignment: AlignmentType.JUSTIFIED, ...o, spacing: { after: 100, line: LINE, ...(o.spacing || {}) } });
@@ -41,6 +41,8 @@ const kids = [
     children: [r("Team: ", { bold: true }), r("Harsh Kumar Sah and Lowell Camp")] }),
   P([r("Goal: ", { bold: true }), r("BM25 retrieves 100 candidates per query; a Qwen3 model with one LoRA/QLoRA adapter reranks them with a yes/no relevance score. Success means fitting one 24 GB NVIDIA L4 (KV cache included), beating BM25, and coming within 1 nDCG@10 point of RankLLaMA-13B on FiQA, then SciFact and ACORD.")]),
 
+  P([r("Code: ", { bold: true }), r("github.com/thisisharshsah/docsearch-qlora (branch main). Data loading: src/docsearch/data; BM25: src/docsearch/retrieval; metrics: src/docsearch/evaluation; prompt and reranker: src/docsearch/reranking; command-line scripts: scripts/; Slurm jobs: slurm/; every logged run: docs/experiments.md.")], { alignment: AlignmentType.LEFT }),
+
   H("1. Project milestones"),
   table([700, 6200, 3180], [
     ["#", "Milestone", "Status"],
@@ -56,7 +58,7 @@ const kids = [
   
 
   H("2. Milestones completed and main results"),
-  P([r("M0 (engineering base). ", { bold: true }), r("Python package with data, retrieval, reranking, training, evaluation and serving modules; YAML configs for datasets, models, training and benchmarks; Slurm templates for A100 training and L4 benchmarking; CI running ruff and pytest; a task board, experiment log and run-note template so every number traces to a config and commit.")]),
+  P([r("M0 (engineering base). ", { bold: true }), r("Python package (data, retrieval, reranking, training, evaluation, serving), YAML configs, Slurm templates, CI (ruff, pytest), a task board and an experiment log, so every number traces to a config and a commit.")]),
   P([r("M1 (FiQA end to end, CPU). ", { bold: true }), r("FiQA-2018 (BEIR) loaded: 57,638 documents, 5,500 train, 500 dev and 648 test queries. Evaluation harness (nDCG@10, Recall@100, MRR@10 on ir_measures) checked against a hand-computed run. BM25 (k1 0.9, b 0.4, Lucene formula, Porter stemming) implemented in NumPy/SciPy with a Pyserini backend for the cluster; 15 unit tests pass.")]),
   table([3000, 2408, 2408, 2408], [
     ["BM25 on FiQA", "nDCG@10", "Recall@100", "MRR@10"],
