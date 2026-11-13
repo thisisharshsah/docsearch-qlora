@@ -1,0 +1,30 @@
+name: fiqa
+source: huggingface
+hf_corpus: BeIR/fiqa
+hf_queries: BeIR/fiqa
+hf_qrels: BeIR/fiqa-qrels
+splits:
+  train: train
+  dev: dev
+  test: test
+
+paths:
+  raw: data/raw/fiqa
+  processed: data/processed/fiqa
+  bm25_index: data/indexes/fiqa
+  bm25_run: results/runs/fiqa_bm25_test.trec
+
+bm25:
+  backend: pyserini      # pyserini | rank_bm25
+  k1: 0.9
+  b: 0.4
+  top_k: 100
+
+text:
+  max_query_tokens: 64
+  max_doc_tokens: 448
+
+metrics:
+  - nDCG@10
+  - R@100
+  - MRR@10

@@ -1,0 +1,23 @@
+name: qwen3_1.7b
+hf_model_id: Qwen/Qwen3-1.7B
+revision: main
+trust_remote_code: false
+
+architecture: pointwise    # pointwise yes/no logit scoring of (query, document)
+max_seq_len: 512
+torch_dtype: bfloat16
+attn_implementation: sdpa
+
+prompt:
+  template: |
+    Judge whether the Document meets the requirements based on the Query.
+    Query: {query}
+    Document: {document}
+    Answer "yes" or "no".
+  positive_token: "yes"
+  negative_token: "no"
+
+inference:
+  engine: transformers     # transformers | vllm
+  batch_size: 32
+  adapter_path: checkpoints/qwen3_1.7b_qlora_fiqa

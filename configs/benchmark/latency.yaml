@@ -1,0 +1,25 @@
+name: latency_l4
+device: cuda
+gpu_target: L4             # 24 GB budget
+memory_budget_gb: 24
+
+dataset_config: configs/datasets/fiqa.yaml
+model_config: configs/models/qwen3_1.7b.yaml
+num_queries: 200           # sampled from the test split
+candidates_per_query: 100  # BM25 top-k passed to the reranker
+
+engines: [transformers, vllm]
+precisions: [bf16, nf4]    # bf16 LoRA vs 4-bit QLoRA base
+batch_sizes: [1, 8, 32, 64]
+
+warmup_iters: 10
+measure_iters: 50
+
+record:
+  - latency_p50_ms
+  - latency_p95_ms
+  - queries_per_sec
+  - peak_gpu_mem_gb
+  - nDCG@10
+
+output: results/benchmark/latency_l4.jsonl

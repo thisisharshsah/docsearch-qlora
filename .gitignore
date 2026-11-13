@@ -1,0 +1,32 @@
+# Large artifacts (folders are kept via .gitkeep)
+data/*
+!data/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
+results/*
+!results/.gitkeep
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Slurm logs
+logs/
+slurm-*.out
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

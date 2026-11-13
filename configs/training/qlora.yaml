@@ -1,0 +1,40 @@
+method: qlora              # lora | qlora
+seed: 42
+
+quantization:
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_use_double_quant: true
+  bnb_4bit_compute_dtype: bfloat16
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+data:
+  negatives: bm25_hard     # hard negatives sampled from the BM25 top-k
+  negatives_per_query: 7
+  max_seq_len: 512
+
+optim:
+  optimizer: paged_adamw_8bit
+  learning_rate: 2.0e-4
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  lr_scheduler: cosine
+  epochs: 1
+  per_device_batch_size: 8
+  gradient_accumulation_steps: 4
+  max_grad_norm: 1.0
+  gradient_checkpointing: true
+  bf16: true
+
+logging:
+  output_dir: checkpoints/qwen3_1.7b_qlora_fiqa
+  logging_steps: 10
+  eval_steps: 500
+  save_steps: 500
+  report_to: none          # none | wandb
