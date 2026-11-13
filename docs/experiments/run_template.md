@@ -12,7 +12,7 @@ fill in the rest when it finishes, then add the run's row to docs/experiments.md
 | Task | T?? in TASKS.md |
 | Owner | @handle |
 | Status | planned, running, done or failed |
-| Branch and commit | `exp/T??-<short name>` at `<short hash>` |
+| Commit | `<short hash>` on `main` |
 | Experiment issue | #<number>, if there is one |
 
 ## Question

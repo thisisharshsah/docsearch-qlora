@@ -3,9 +3,8 @@ Decision record template. Write one for a decision that is hard to undo: a model
 dataset, metric, hardware target or part of the experiment protocol.
 1. Copy this template to the end of docs/decisions.md as a new section with the next free
    number, and add a row to the index there.
-2. Open a pull request on a docs/ branch with the status Proposed, and discuss it there or at
-   the weekly meeting.
-3. Before merging, set the status to Accepted, or to Rejected (rejected records are kept too).
+2. Commit it with the status Proposed and discuss it at the weekly meeting.
+3. Once agreed, set the status to Accepted, or to Rejected (rejected records are kept too).
 4. Never rewrite an accepted record. Write a new one that supersedes it, and set the old one's
    status to "Superseded by NNNN".
 -->

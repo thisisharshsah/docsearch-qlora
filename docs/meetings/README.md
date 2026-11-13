@@ -1,7 +1,7 @@
 <!--
 Meeting note template. Copy it to docs/meetings/YYYY-MM-DD-<topic>.md, named by the meeting date
 (e.g. 2026-11-19-weekly.md); the first meeting's note is kickoff.md. Fill it in during the
-meeting. The note taker commits it on a docs/meeting-YYYY-MM-DD branch and opens a pull request
+meeting. The note taker commits it to main
 the same day; meeting notes need no task row or changelog line. Action items that are real work
 become tasks in TASKS.md.
 -->

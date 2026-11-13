@@ -1,6 +1,6 @@
 # Experiment log
 
-One row per finished run, failed runs included, added at the bottom in the run's pull request.
+One row per finished run, failed runs included, added at the bottom in the commit that logs it.
 The report's tables are built from this file, so a logged number never changes: if a run turns
 out wrong, strike its row through (`~~...~~`), say why in its run note, and log the corrected run
 as a new row. How to plan, run and log an experiment:

@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        The board is `TASKS.md`. Tasks already on it need no issue: claim them with a board commit, as `TASKS.md` and `CONTRIBUTING.md` explain. Use this form for a new task, or for one that needs discussion first.
+        The board is `TASKS.md`. Tasks already on it need no issue: put your handle on the row. Use this form for a new task, or for one that needs discussion first.
   - type: input
     id: task-id
     attributes:
@@ -41,7 +41,7 @@ body:
     id: acceptance
     attributes:
       label: Acceptance criteria
-      description: What must hold before the pull request that finishes the task is merged.
+      description: What must hold before the task is Done.
       placeholder: |
         - Test nDCG@10 within 1 point of the BEIR BM25 reference
         - A row in docs/experiments.md

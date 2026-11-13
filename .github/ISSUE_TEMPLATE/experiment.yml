@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Plan the run here, then follow `docs/experiments/README.md`: commit the configs and a run note (from `docs/experiments/run_template.md`) on the task's `exp/` branch (e.g. `exp/T14-qlora-fiqa`), submit with the templates in `slurm/`, and add a row to `docs/experiments.md` when it finishes.
+        Plan the run here, then follow `docs/experiments/README.md`: commit the configs and a run note (from `docs/experiments/run_template.md`), submit with the templates in `slurm/`, and add a row to `docs/experiments.md` when it finishes.
   - type: input
     id: task-id
     attributes:

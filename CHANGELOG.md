@@ -3,7 +3,7 @@
 All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
-adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Every pull request adds a
+adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Every notable change adds a
 line under Unreleased; a release moves those lines under a new version heading.
 
 ## [Unreleased]
@@ -39,6 +39,9 @@ line under Unreleased; a release moves those lines under a new version heading.
 
 ### Changed
 
+- Workflow: commit straight to `main` with `git pull --rebase`; pull requests only when a review
+  is wanted. `CONTRIBUTING.md`, the `TASKS.md` header and the README's team section cut down to
+  match.
 - The `gpu` extra needs `transformers>=5.0`; adapters are saved per seed, so the default adapter
   path is `checkpoints/qwen3_1.7b_qlora_fiqa/seed42` (T13).
 - Slurm templates use the course account and Burst partitions (`g2-standard-12` L4, `c12m85-a100-1` A100); `docs/hpc_guide.md` rewritten for the Burst cluster (T07).

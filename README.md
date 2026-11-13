@@ -63,32 +63,15 @@ latency and memory benchmarks run on L4 (`slurm/bench_l4.sbatch`).
 
 ## Team workflow
 
-Every piece of work is a task on the board, done on its own branch and merged through a reviewed
-pull request. The details are in [CONTRIBUTING.md](CONTRIBUTING.md); in short:
-
-1. Claim a `Todo` task (`T01`, `T02`, …) in [TASKS.md](TASKS.md) with a board commit: your
-   GitHub handle and `In Progress` in its row, pushed to `main`
-   ([how to claim a task](TASKS.md#how-to-claim-a-task)).
-2. Branch from `main` as `feat/`, `fix/`, `exp/` or `docs/` plus the task ID, e.g.
-   `feat/T10-bm25-fiqa`, and write
-   [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) ending with the task ID.
-3. Open one pull request per task as a draft. When it's ready, set the task to `In Review` on the
-   board; the pull request sets it to `Done`, adds a line to [CHANGELOG.md](CHANGELOG.md) and
-   merges after one approving review with CI green.
-4. Run cluster jobs with the templates in `slurm/` as [docs/hpc_guide.md](docs/hpc_guide.md)
-   describes; every run gets a run note and a row in the
-   [experiment log](docs/experiments.md).
+We commit straight to `main` with `git pull --rebase`, keep CI green, and open a pull request only
+when we want a review. Details are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 | What | Where |
 | --- | --- |
-| Task board: IDs, owners, status, dependencies, due dates and acceptance criteria | [TASKS.md](TASKS.md) |
-| Branches, commits, pull requests, reviews, updating TASKS.md and CHANGELOG.md, cluster jobs | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Members, roles, ownership areas and onboarding | [TEAM.md](TEAM.md) |
-| Who reviews each area of `src/docsearch` | [.github/CODEOWNERS](.github/CODEOWNERS) |
-| Pull request template | [.github/pull_request_template.md](.github/pull_request_template.md) |
-| Issue forms: task, bug and experiment | [task.yml](.github/ISSUE_TEMPLATE/task.yml), [bug.yml](.github/ISSUE_TEMPLATE/bug.yml), [experiment.yml](.github/ISSUE_TEMPLATE/experiment.yml) |
+| Task board: owners, status, dependencies and acceptance criteria | [TASKS.md](TASKS.md) |
+| How we commit, log runs and use the cluster | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Members and ownership areas | [TEAM.md](TEAM.md) |
 | Changes, release by release | [CHANGELOG.md](CHANGELOG.md) |
-| Experiment log: one row per run | [docs/experiments.md](docs/experiments.md) |
-| How to plan and run an experiment, and the run note template | [docs/experiments/README.md](docs/experiments/README.md), [run_template.md](docs/experiments/run_template.md) |
-| Decision records: the index, ADR 0001 (stack choices) and the template | [docs/decisions.md](docs/decisions.md), [0000-template.md](docs/decisions/0000-template.md) |
-| Meeting notes: the template and the kickoff agenda | [docs/meetings/README.md](docs/meetings/README.md), [kickoff.md](docs/meetings/kickoff.md) |
+| Experiment log, plans and run notes | [docs/experiments.md](docs/experiments.md), [docs/experiments/README.md](docs/experiments/README.md) |
+| Decision records | [docs/decisions.md](docs/decisions.md) |
+| Meeting notes | [docs/meetings/README.md](docs/meetings/README.md) |

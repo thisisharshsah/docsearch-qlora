@@ -1,49 +1,20 @@
 # Task board
 
-The team's shared board. Every piece of work is a row here. Members and the areas they own are in
-[TEAM.md](TEAM.md); branches, commits, pull requests and reviews are in
+Every piece of work is a row here. Owners and areas are in [TEAM.md](TEAM.md); how we commit is in
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
-| Column | Meaning |
-| --- | --- |
-| ID | Stable task ID (`T01`, `T02`, …) used in branch names, commits and PR titles; never renumbered or reused |
-| Owner | GitHub handle of whoever claimed the task; `Unassigned` until then |
-| Status | `Todo`, `In Progress`, `In Review` or `Done` (see below) |
-| Depends on | Tasks that must be `Done` before this one starts |
-| Due | `TBD`: the proposal (*Document Search with Quantized LoRA*) gives no dates; set them at the kickoff from the course schedule (T04) |
-| Acceptance criteria | What must hold before the pull request that finishes the task is merged |
+- **Status:** `Todo`, `In Progress` (your handle in Owner), `In Review` (written, waiting on a
+  check such as a GPU run) or `Done` (its acceptance criteria hold). Update the row in the commit
+  that changes it.
+- **IDs** are never renumbered or reused. New tasks go at the end of their milestone with the next
+  free ID (the next one is **T36**).
+- **Due:** `TBD` until set from the course schedule (T04).
 
-## Statuses
-
-| Status | Meaning | Set by |
-| --- | --- | --- |
-| `Todo` | Nobody has claimed it | Whoever adds the row |
-| `In Progress` | Claimed; the owner is working on a branch | The owner, with a board commit |
-| `In Review` | Its pull request is ready and waiting for review | The owner, with a board commit |
-| `Done` | Its pull request is merged | The task's own pull request |
-
-## How to claim a task
-
-1. **Pick** a `Todo` task whose *Depends on* tasks are all `Done`.
-2. **Claim it** with a board commit (a commit to `main` that changes only this file): put your
-   GitHub handle in Owner and `In Progress` in Status, with the message `docs(tasks): claim T10`.
-   The first claim to reach `main` wins; if someone beat you to it, pick another task.
-3. **Branch** from the updated `main` as `feat/T10-bm25-fiqa` (other prefixes in
-   [CONTRIBUTING.md](CONTRIBUTING.md#branches)) and open a draft pull request early.
-4. **Ask for review**: a board commit sets Status to `In Review`; on your branch, set the row to
-   `Done` and add a line to [CHANGELOG.md](CHANGELOG.md), then mark the pull request ready.
-5. **Merge** after one approval with CI green (*Squash and merge*). The row on `main` now reads
-   `Done`.
-
-A task that is `In Progress` with no commits for a week is raised at the weekly meeting; if the
-owner can't continue, it goes back to `Todo` and `Unassigned`. New tasks go at the end of their
-milestone with the next free ID (the next one is **T36**).
-
-Order of work, as in the proposal: FiQA end to end first (M1–M5), then SciFact, ACORD and the
+Order of work, as in the proposal: FiQA end to end first (M1 to M5), then SciFact, ACORD and the
 larger models (M6), then the final report (M7). Every number goes in the experiment log,
 [docs/experiments.md](docs/experiments.md).
 
-## M0 — Setup: team workflow and NYU Torch HPC
+## M0 — Setup: team workflow and NYU HPC (Burst)
 
 | ID | Task | Owner | Status | Depends on | Due | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- | --- |

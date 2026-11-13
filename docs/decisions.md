@@ -1,16 +1,15 @@
 # Decision records
 
 Decisions that are hard to undo go here: a model, library, dataset, metric, hardware target or
-part of the experiment protocol. Smaller choices go in the pull request or the meeting note.
+part of the experiment protocol. Smaller choices go in the commit message or the meeting note.
 
 ## How to add one
 
 1. Copy the template in [decisions/0000-template.md](decisions/0000-template.md) to the end of
    this file as a new section, `# NNNN. <title>`, with the next free number. Add a row to the
    index below.
-2. Open a pull request on a `docs/` branch with the status `Proposed`, and discuss it there or at
-   the weekly meeting.
-3. Before merging, set the status to `Accepted` or `Rejected`. Rejected records are kept too.
+2. Commit it with the status `Proposed` and discuss it at the weekly meeting.
+3. Once agreed, set the status to `Accepted` or `Rejected`. Rejected records are kept too.
 4. Never rewrite an accepted record. Write a new one that supersedes it, and set the old one's
    status to `Superseded by NNNN`.
 

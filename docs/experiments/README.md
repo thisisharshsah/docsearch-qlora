@@ -19,7 +19,7 @@ the run note, the `results/<run ID>/` folder and the log row. Runs within a swee
 
 ## Running one
 
-1. **Plan.** On the task's `exp/` branch, start a run note from the template and fill in the
+1. **Plan.** Start a run note from the template and fill in the
    question, setup and command:
    `mkdir -p docs/experiments/runs && cp docs/experiments/run_template.md docs/experiments/runs/<run ID>.md`.
    For a long or expensive run, open an *Experiment* issue first so the others can comment.
@@ -30,8 +30,7 @@ the run note, the `results/<run ID>/` folder and the log row. Runs within a swee
    `slurm/bench_l4.sbatch`. Note the job ID.
 4. **Keep outputs** under `results/<run ID>/` on /scratch; `results/` is gitignored. Copy back
    only what the report needs.
-5. **Record** the results in the run note, add a row to [the log](../experiments.md) and open the pull
-   request. Failed runs get a row too, with the reason in the note.
+5. **Record** the results in the run note, add a row to [the log](../experiments.md) and push. Failed runs get a row too, with the reason in the note.
 
 ## Rules
 
