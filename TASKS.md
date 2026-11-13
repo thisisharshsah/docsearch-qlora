@@ -68,7 +68,7 @@ larger models (M6), then the final report (M7). Every number goes in the experim
 
 | ID | Task | Owner | Status | Depends on | Due | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- | --- |
-| T12 | Yes/no relevance prompt and score, P(yes) from the next-token logits, shared by training and reranking | Unassigned | Todo | T01 | TBD | Unit test checks the prompt text and that the score is P(yes) / (P(yes) + P(no)) on mocked logits |
+| T12 | Yes/no relevance prompt and score, P(yes) from the next-token logits, shared by training and reranking | `@thisisharshsah` | In Review | T01 | TBD | Unit test checks the prompt text and that the score is P(yes) / (P(yes) + P(no)) on mocked logits |
 | T13 | QLoRA training in `src/docsearch/training` and `scripts/train.py`: 4-bit NF4 Qwen3-1.7B base plus a LoRA adapter (PEFT, bitsandbytes), set by `configs/models/qwen3_1.7b.yaml` and `configs/training/qlora.yaml` | Unassigned | Todo | T07, T11, T12 | TBD | A smoke run (about 50 steps on a small subset) on one A100 finishes, the loss falls and an adapter is saved |
 | T14 | Full FiQA QLoRA training on one A100 with `slurm/train_a100.sbatch`, 3 seeds | Unassigned | Todo | T13 | TBD | Adapters in `checkpoints/` with their configs and git commit; peak GPU memory, training time and dev nDCG@10 in the experiment log |
 | T15 | LoRA on a 16-bit (bf16) base with the same data and settings, for comparison | Unassigned | Todo | T14 | TBD | Peak memory, training time and dev nDCG@10 logged next to T14 |
@@ -77,7 +77,7 @@ larger models (M6), then the final report (M7). Every number goes in the experim
 
 | ID | Task | Owner | Status | Depends on | Due | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- | --- |
-| T16 | Reranker in `src/docsearch/reranking` and `scripts/rerank.py`: batched scoring of the BM25 top 100 per query with the base model or base plus adapter; TREC run files out | Unassigned | Todo | T07, T10, T12 | TBD | Zero-shot Qwen3-1.7B run on FiQA test; a second run gives the same nDCG@10 |
+| T16 | Reranker in `src/docsearch/reranking` and `scripts/rerank.py`: batched scoring of the BM25 top 100 per query with the base model or base plus adapter; TREC run files out | `@thisisharshsah` | In Review | T07, T10, T12 | TBD | Zero-shot Qwen3-1.7B run on FiQA test; a second run gives the same nDCG@10 |
 | T17 | Evaluate Qwen3-1.7B zero-shot, LoRA and QLoRA on FiQA test | Unassigned | Todo | T09, T15, T16 | TBD | nDCG@10 (mean ± std over 3 seeds), Recall@100 and MRR@10 in the experiment log; the tuned models beat BM25 |
 | T18 | Baselines on the same BM25 top 100: RankLLaMA-13B at 16-bit on an A100, and monoT5-3B | Unassigned | Todo | T07, T09, T10 | TBD | Run files and metrics logged; checkpoints, prompt and maximum length recorded in a run note |
 | T19 | Significance and success check: paired per-query tests against BM25 and RankLLaMA-13B | Unassigned | Todo | T17, T18 | TBD | Results table with p-values that states whether QLoRA Qwen3-1.7B is within 1 nDCG@10 point of RankLLaMA-13B |

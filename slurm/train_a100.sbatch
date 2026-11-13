@@ -5,12 +5,13 @@
 # Check `sinfo` / the NYU HPC docs for the current GPU names and partitions on your cluster.
 
 #SBATCH --job-name=dsq-train
-#SBATCH --account=CHANGE_ME            # your Slurm account, e.g. pr_xxx_general
+#SBATCH --account=torch_pr_CHANGE_ME     # list yours with: my_slurm_accounts
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --gres=gpu:a100:1
+#SBATCH --gres=gpu:1
+#SBATCH --constraint=a100
 #SBATCH --time=12:00:00
 #SBATCH --output=logs/%x-%j.out
 #SBATCH --error=logs/%x-%j.err

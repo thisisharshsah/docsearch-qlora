@@ -5,12 +5,13 @@
 # Check `sinfo` / the NYU HPC docs for the current GPU names and partitions on your cluster.
 
 #SBATCH --job-name=dsq-bench-l4
-#SBATCH --account=CHANGE_ME            # your Slurm account, e.g. pr_xxx_general
+#SBATCH --account=torch_pr_CHANGE_ME     # list yours with: my_slurm_accounts
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=48G
-#SBATCH --gres=gpu:l4:1
+#SBATCH --gres=gpu:1
+#SBATCH --constraint=l40s               # Torch has no L4; benchmarks cap memory at 24 GB
 #SBATCH --time=02:00:00
 #SBATCH --exclusive                    # avoid noisy neighbours skewing latency
 #SBATCH --output=logs/%x-%j.out
