@@ -1,4 +1,8 @@
-"""Evaluate TREC run files against qrels (nDCG@10, R@100, MRR@10)."""
+"""Score finished TREC run files against the qrels (nDCG@10, R@100, MRR@10).
+
+This does not run a model. scripts/rerank.py runs the reranker and prints its own scores; use
+this script for run files you already have, such as the BM25 runs.
+"""
 
 import json
 from pathlib import Path
@@ -21,7 +25,8 @@ def main(
     split: Annotated[str, typer.Option(help="Qrels split to score against")] = "test",
     output: Annotated[Path | None, typer.Option(help="Write the metrics as JSON here")] = None,
 ) -> None:
-    """Compute the dataset's configured metrics for each run file."""
+    """Score run files you already have against the qrels. This does not run a model;
+    scripts/rerank.py runs the reranker and prints its own scores."""
     cfg = yaml.safe_load(dataset.read_text())
     qrels = load_beir(cfg["paths"]["raw"], splits=(split,)).qrels[split]
     results = {}

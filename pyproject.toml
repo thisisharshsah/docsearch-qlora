@@ -19,14 +19,16 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Cluster: training, reranking and serving on A100/L4.
+# Cluster: training and reranking on A100/L4.
 gpu = [
     "torch>=2.3",
     "transformers>=5.0",
     "peft>=0.11",
     "bitsandbytes>=0.43",
-    "vllm>=0.8",
+    "accelerate>=1.0",
 ]
+# Serving with vLLM (M5); not needed before then.
+serving = ["vllm>=0.8"]
 # Lucene BM25 reference backend; needs Java 21.
 pyserini = ["pyserini>=0.24"]
 dev = [

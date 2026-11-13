@@ -30,7 +30,7 @@ kickoff, then update CODEOWNERS to match.
 | --- | --- | --- | --- | --- |
 | Data | `src/docsearch/data/`, `configs/datasets/` | `@CHANGE_ME_member1` | `@CHANGE_ME_member2` | M1, M6 |
 | Retrieval (BM25) | `src/docsearch/retrieval/`, `scripts/retrieve_bm25.py` | `@CHANGE_ME_member1` | `@CHANGE_ME_member2` | M1, M6 |
-| Evaluation | `src/docsearch/evaluation/`, `scripts/evaluate.py` | `@CHANGE_ME_member1` | `@CHANGE_ME_member2` | M1, M3 |
+| Evaluation | `src/docsearch/evaluation/`, `scripts/score_run.py` | `@CHANGE_ME_member1` | `@CHANGE_ME_member2` | M1, M3 |
 | Reranking | `src/docsearch/reranking/`, `scripts/rerank.py`, `configs/models/` | `@CHANGE_ME_member2` | `@CHANGE_ME_member1` | M2, M3 |
 | Training | `src/docsearch/training/`, `scripts/train.py`, `configs/training/`, `slurm/train_a100.sbatch` | `@CHANGE_ME_member2` | `@CHANGE_ME_member1` | M2, M6 |
 | Serving and benchmarks | `src/docsearch/serving/`, `scripts/benchmark.py`, `configs/benchmark/`, `slurm/bench_l4.sbatch` | `@CHANGE_ME_member1` | `@CHANGE_ME_member2` | M4, M5 |
@@ -50,7 +50,7 @@ kickoff, then update CODEOWNERS to match.
 
 1. Accept the GitHub invitation and add your name, handle and role above and in
    [.github/CODEOWNERS](.github/CODEOWNERS) (T04).
-2. Read [CONTRIBUTING.md](CONTRIBUTING.md) and set up the repo locally (`make install`).
+2. Set up the repo as in the [README](README.md#setup) and read [CONTRIBUTING.md](CONTRIBUTING.md).
 3. Get NYU HPC access and set up the Burst cluster environment with
    [docs/hpc_guide.md](docs/hpc_guide.md) (T05, T06).
 4. Claim a `Todo` task on the [board](TASKS.md) whose dependencies are `Done`.

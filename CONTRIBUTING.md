@@ -5,20 +5,12 @@ There are two of us, each working in our own area ([TEAM.md](TEAM.md)), so we co
 
 ## Setup
 
-```bash
-python3.11 -m venv .venv && source .venv/bin/activate
-make install          # pip install -e ".[dev]", then pre-commit install
-cp .env.example .env  # HF_TOKEN etc.; .env is gitignored
-```
-
-The `dev` extras cover linting and unit tests on a laptop. The `gpu` extra (torch, transformers,
-peft, bitsandbytes) is for the cluster; see [docs/hpc_guide.md](docs/hpc_guide.md).
+See the [README](README.md#setup).
 
 ## Day to day
 
 1. `git pull --rebase` before you start.
-2. Commit small changes that each leave `make lint` and `make test` passing. The pre-commit hooks
-   run ruff on every commit; if they change a file, `git add` it and commit again.
+2. Commit small changes that each leave `make lint test` passing.
 3. `git pull --rebase`, then `git push`. If the rebase stops on a conflict, fix the file, `git add`
    it and `git rebase --continue`. Never force-push `main`.
 4. CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs lint and tests on every push. If

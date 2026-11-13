@@ -39,6 +39,9 @@ line under Unreleased; a release moves those lines under a new version heading.
 
 ### Changed
 
+- `scripts/evaluate.py` is now `scripts/score_run.py`: it only scores run files that already exist.
+- vLLM moved from the `gpu` extra to a new `serving` extra; `accelerate` added to `gpu`.
+- README and HPC guide cut down to steps we have actually run; the rest is listed as not tried.
 - Workflow: commit straight to `main` with `git pull --rebase`; pull requests only when a review
   is wanted. `CONTRIBUTING.md`, the `TASKS.md` header and the README's team section cut down to
   match.

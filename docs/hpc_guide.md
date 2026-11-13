@@ -1,90 +1,50 @@
 # NYU HPC guide (Burst cluster)
 
-The course runs on NYU's Burst cluster (Google Cloud nodes behind NYU HPC), not on Torch's own
-GPUs. Burst and Torch have separate file systems.
+The course GPUs are on NYU's Burst cluster. This page only lists what we have actually run there.
 
 | Item | Value |
 | --- | --- |
-| Web portal | Open OnDemand at `https://ood.burst.hpc.nyu.edu` (NYU VPN): Jupyter and Code Server sessions with a terminal |
-| SSH | `ssh <netid>@login.torch.hpc.nyu.edu`, then `ssh burst` (or `ProxyJump` in `~/.ssh/config`) |
+| Portal | Open OnDemand, `https://ood.burst.hpc.nyu.edu` (NYU VPN) |
 | Slurm account | `ece_gy_9143_b-2026fa` |
-| L4 (24 GB) | partition `g2-standard-12`, `--gres=gpu:1` |
-| A100 | partition `c12m85-a100-1`, `--gres=gpu:1` (fallback when the L4 queue is long) |
-| Storage | `/scratch/$USER` for envs, caches, data and results; `$HOME` for code |
+| A100 partition | `c12m85-a100-1` |
+| L4 partition | `g2-standard-12` (our session there never started) |
+| Storage | `/scratch/$USER` for the repo, the venv, the data and the model cache |
 
-**L4 target.** Benchmarks run on a real L4 (`g2-standard-12`). If only A100s are free, pass
-`--memory-budget-gb 24` (or `BUDGET_GB=24` to `slurm/rerank.sbatch`) so the 24 GB budget still
-holds; latency on an A100 is then reported as A100 latency.
+## 1. Start a GPU session
 
-## 1. Connect
+In Open OnDemand, start a Jupyter session with the account above, the A100 partition and 1 GPU.
+Once it is running, open it and choose File > New > Terminal. Everything below runs in that terminal.
 
-Easiest: open a JupyterLab session in Open OnDemand (account `ece_gy_9143_b-2026fa`, partition
-`g2-standard-12`, 1 GPU) and use File > New > Terminal. Over SSH:
+## 2. Environment
 
-```bash
-ssh <netid>@login.torch.hpc.nyu.edu
-ssh burst
-```
-
-## 2. One-time setup
-
-Keep code in `$HOME` (small, backed up) and environments, caches and data in `/scratch`
-(large, not backed up, purged when unused).
+A Python 3.11 venv made with uv, with the `gpu` extra (torch, transformers, peft, bitsandbytes and
+accelerate). Keep the Hugging Face cache on /scratch so the model download does not fill your home
+quota.
 
 ```bash
-git clone <repo-url> ~/docsearch-qlora
-cd ~/docsearch-qlora
-
-export SCRATCH_ROOT=/scratch/$USER/docsearch-qlora
-mkdir -p "$SCRATCH_ROOT"
-python3.11 -m venv "$SCRATCH_ROOT/.venv"     # or a conda env / Singularity overlay
-source "$SCRATCH_ROOT/.venv/bin/activate"
-pip install -e ".[dev,gpu]"     # add ,pyserini only if Java 21 is available
-make data                          # FiQA into data/raw (verified)
-
-cp .env.example .env    # add HF_TOKEN etc.
+cd /scratch/$USER/docsearch-qlora
+uv venv -p 3.11 .venv
+source .venv/bin/activate
+uv pip install -e ".[gpu]"
+export HF_HOME=/scratch/$USER/.cache/huggingface
 ```
 
-Point the artifact folders at scratch so they don't fill your home quota:
+## 3. Run
+
+With the FiQA files in `data/raw/fiqa` (see the README), the zero-shot run we did was:
 
 ```bash
-for d in data checkpoints results; do
-  mv "$d" "$SCRATCH_ROOT/$d" && ln -s "$SCRATCH_ROOT/$d" "$d"
-done
+python scripts/retrieve_bm25.py --dataset configs/datasets/fiqa.yaml --split test
+python scripts/rerank.py --dataset configs/datasets/fiqa.yaml --model configs/models/qwen3_1.7b.yaml \
+    --adapter none --split test --memory-budget-gb 24
 ```
 
-## 3. Submit jobs
+`--memory-budget-gb 24` caps GPU memory at the L4's 24 GB while running on an A100. The run file goes
+to `results/runs/fiqa/` and the scores and timings to `results/metrics/`.
 
-The templates in `slurm/` already use the course account `ece_gy_9143_b-2026fa`.
+## Not tried yet
 
-```bash
-sbatch slurm/smoke_gpu.sbatch                         # T07: GPU, account and env check
-sbatch --export=ALL,LIMIT=5 slurm/rerank.sbatch       # 5-query reranking smoke run
-sbatch slurm/rerank.sbatch                            # zero-shot Qwen3-1.7B on FiQA test, one L4
-sbatch --export=ALL,SMOKE=1 slurm/train_a100.sbatch   # 50-step QLoRA smoke run on one A100
-sbatch --export=ALL,SEED=42 slurm/train_a100.sbatch   # full QLoRA run for one seed
-sbatch slurm/bench_l4.sbatch                          # latency / memory on one L4
-
-squeue -u $USER                     # queue status
-tail -f logs/dsq-train-<jobid>.out  # follow a job's log
-scancel <jobid>                     # cancel
-```
-
-Override configs without editing the template:
-
-```bash
-sbatch --export=ALL,TRAIN_CFG=configs/training/qlora.yaml slurm/train_a100.sbatch
-```
-
-## 4. Interactive debugging
-
-```bash
-srun --account=ece_gy_9143_b-2026fa --partition=g2-standard-12 --gres=gpu:1 --cpus-per-task=4 --mem=32G \
-     --time=01:00:00 --pty bash
-```
-
-## 5. Copy results back
-
-```bash
-rsync -avz burst:/scratch/<netid>/docsearch-qlora/results/ ./results/
-```
+- Submitting the templates in `slurm/` with `sbatch`. sbatch is not available inside the Open
+  OnDemand sessions; it should work from the Burst login node (`ssh <netid>@login.torch.hpc.nyu.edu`,
+  then `ssh burst`).
+- The L4 partition, SSH access, Pyserini and vLLM.
