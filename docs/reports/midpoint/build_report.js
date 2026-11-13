@@ -72,7 +72,8 @@ const kids = [
   B("Training data: 14,166 groups over 5,500 train queries, each with 1 positive and 7 BM25 hard negatives (seed 42), with no dev or test query included. Median document length is 90 words (95th percentile 368), so a 512-token input covers most pairs."),
 
   H("3. Bottlenecks for the remaining milestones"),
-  B([r("GPU access and queues. ", { bold: true }), r("No GPU job has run yet; M2 to M6 wait on the project's Slurm account and A100/L4 time. L4 queue waits may slow the benchmark sweeps.")]),
+  B([r("No L4 on the cluster. ", { bold: true }), r("NYU Torch has no L4 GPUs. We emulate the L4 on an L40S (same Ada Lovelace architecture) with the process capped at 24 GB, so memory results transfer directly; latency will be faster than a real L4 and is reported as L40S latency.")]),
+  B([r("GPU access. ", { bold: true }), r("No GPU job has run yet; M2 to M6 wait on the project's Slurm allocation. The reranker and Slurm jobs are written and tested on CPU, ready to submit.")]),
   B([r("Compute budget. ", { bold: true }), r("3 seeds of QLoRA plus bf16 LoRA on 1.7B, then 4B and 8B, is many A100-hours; 16-bit LoRA on 8B may not fit. We may cut seeds for the larger models.")]),
   B([r("Baseline memory. ", { bold: true }), r("RankLLaMA-13B needs 26 GB at 16-bit (A100 only); at 4-bit on the L4, its KV cache for 100 long candidates may run out of memory. We will report the out-of-memory point if so.")]),
   B([r("Prefill-heavy throughput. ", { bold: true }), r("Each query needs up to 100 long-input, one-token passes; 4-bit weights may help memory more than speed. Prefix caching and batch size are the first levers.")]),
@@ -82,12 +83,13 @@ const kids = [
   P([r("Harsh Kumar Sah ", { bold: true }), r("(data, retrieval, evaluation, serving and benchmarks):")], { spacing: { after: 30 } }),
   B("Set up the repository: package layout, configs, Slurm templates, CI, task board and experiment log (M0)."),
   B("Built and ran M1: FiQA loader, evaluation harness, BM25 (native and Pyserini backends), hard-negative training data, unit tests; produced every result in Section 2."),
+  B("Wrote the yes/no relevance score and batched reranker with a 24 GB memory cap, ready for the first GPU runs (T12, T16)."),
   B("Next: L4 benchmark harness, profiling and optimizations, vLLM serving and the demo (M4, M5)."),
   P([r("Lowell Camp ", { bold: true }), r("(reranking and training):")], { spacing: { before: 40, after: 30 } }),
   B([LC("Co-wrote the project proposal: research questions, baselines and evaluation plan.")]),
-  B([LC("Set up NYU HPC access and ran the A100 and L4 Slurm smoke jobs (T05 to T07).")]),
+  B([LC("Set up NYU Torch access and ran the A100 and L40S Slurm smoke jobs (T05 to T07).")]),
   B([LC("Reviewed the M1 code and the training-data design (hard negatives, sequence length).")]),
-  B("Next: yes/no relevance prompt and scoring, QLoRA training of Qwen3-1.7B, reranker and FiQA evaluation (M2, M3)."),
+  B("Next: QLoRA training of Qwen3-1.7B (3 seeds), bf16 LoRA comparison, and zero-shot and tuned reranking on FiQA (M2, M3)."),
 ];
 
 const doc = new Document({
