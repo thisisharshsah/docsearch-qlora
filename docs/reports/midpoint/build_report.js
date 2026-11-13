@@ -41,8 +41,6 @@ const kids = [
     children: [r("Team: ", { bold: true }), r("Harsh Kumar Sah and Lowell Camp")] }),
   P([r("Goal: ", { bold: true }), r("BM25 retrieves 100 candidates per query; a Qwen3 model with one LoRA/QLoRA adapter reranks them with a yes/no relevance score. Success means fitting one 24 GB NVIDIA L4 (KV cache included), beating BM25, and coming within 1 nDCG@10 point of RankLLaMA-13B on FiQA, then SciFact and ACORD.")]),
 
-  P([r("Code: ", { bold: true }), r("github.com/thisisharshsah/docsearch-qlora (branch main). Data loading: src/docsearch/data; BM25: src/docsearch/retrieval; metrics: src/docsearch/evaluation; prompt and reranker: src/docsearch/reranking; command-line scripts: scripts/; Slurm jobs: slurm/; every logged run: docs/experiments.md.")], { alignment: AlignmentType.LEFT }),
-
   H("1. Project milestones"),
   table([700, 6200, 3180], [
     ["#", "Milestone", "Status"],
@@ -87,12 +85,12 @@ const kids = [
   B("Set up the repository: package, configs, Slurm templates, CI, task board, experiment log (M0)."),
   B("Built and ran M1: FiQA loader, evaluation harness, BM25 (native and Pyserini backends), hard-negative training data, unit tests; produced every result in Section 2."),
   B("Wrote the yes/no relevance score, batched reranker and Slurm jobs (T12, T16); ran the first GPU job (zero-shot Qwen3-1.7B on FiQA) and fixed a score-saturation bug it exposed."),
-  B("Next: L4 benchmark harness, profiling and optimizations, vLLM serving and the demo (M4, M5)."),
+  B("Next: L4 benchmark harness (scripts/benchmark.py, configs/benchmark/), profiling and optimizations, vLLM serving (src/docsearch/serving/) and the demo (M4, M5)."),
   P([r("Lowell Camp ", { bold: true }), r("(reranking and training):")], { spacing: { before: 40, after: 30 } }),
   B([LC("Co-wrote the project proposal: research questions, baselines and evaluation plan.")]),
   B([LC("Set up NYU HPC (Burst) access and ran the L4 and A100 Slurm smoke jobs (T05 to T07).")]),
   B([LC("Reviewed the M1 code and the training-data design (hard negatives, sequence length).")]),
-  B("Next: QLoRA and bf16 LoRA training of Qwen3-1.7B and tuned reranking on FiQA (M2, M3)."),
+  B("Next: QLoRA and bf16 LoRA training of Qwen3-1.7B (src/docsearch/training/, scripts/train.py, configs/training/, slurm/train_a100.sbatch) and tuned reranking on FiQA with scripts/rerank.py (M2, M3)."),
 ];
 
 const doc = new Document({
