@@ -29,3 +29,5 @@ Write `—` in a column that doesn't apply.
 
 | Run ID | Task | Dataset | System | Precision | Seeds | nDCG@10 | R@100 | MRR@10 | Peak mem (GB) | p50 / p95 (ms) | Docs/s | J/query | GPU-h | GPU | Commit | Job | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [2026-11-13-T10-bm25-fiqa](experiments/runs/2026-11-13-T10-bm25-fiqa.md) | T10 | FiQA test | BM25 (native) | — | — | 0.2363 | 0.5394 | 0.2963 | — | — | — | — | — | CPU | c87d6bf | — | Matches BEIR 0.236 |
+| [2026-11-13-T10-bm25-fiqa](experiments/runs/2026-11-13-T10-bm25-fiqa.md) | T10 | FiQA dev | BM25 (native) | — | — | 0.2585 | 0.5058 | 0.3129 | — | — | — | — | — | CPU | c87d6bf | — | |
