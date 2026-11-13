@@ -14,8 +14,8 @@ and in [.github/CODEOWNERS](.github/CODEOWNERS) the same.
 
 | Name | GitHub handle | Role | Owns | Backup for |
 | --- | --- | --- | --- | --- |
-| CHANGE_ME | `@CHANGE_ME_member1` | CHANGE_ME, e.g. retrieval, evaluation and L4 performance | Data, retrieval, evaluation, serving and benchmarks | Reranking, training |
-| CHANGE_ME | `@CHANGE_ME_member2` | CHANGE_ME, e.g. modeling and training | Reranking, training | Data, retrieval, evaluation, serving and benchmarks |
+| Harsh Kumar Sah | `@CHANGE_ME_member1` | CHANGE_ME, e.g. retrieval, evaluation and L4 performance | Data, retrieval, evaluation, serving and benchmarks | Reranking, training |
+| Lowell Camp | `@CHANGE_ME_member2` | CHANGE_ME, e.g. modeling and training | Reranking, training | Data, retrieval, evaluation, serving and benchmarks |
 
 Owning an area means reviewing its pull requests (CODEOWNERS asks the owner and the backup
 automatically), keeping its code, configs and tests consistent, and knowing its open tasks. It

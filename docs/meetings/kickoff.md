@@ -1,7 +1,7 @@
 # Kickoff
 
 - **Date:** CHANGE_ME
-- **Attendees:** CHANGE_ME
+- **Attendees:** Harsh Kumar Sah, Lowell Camp
 - **Notes by:** CHANGE_ME
 - **Goal:** agree on how the team works, who owns what and the first tasks, so the work can start
   the same week.
