@@ -1,0 +1,67 @@
+name: Bug
+description: Something in the code, configs, Slurm jobs or CI does not work as it should.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you ran, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands, config files and overrides.
+      placeholder: |
+        sbatch --export=ALL,TRAIN_CFG=configs/training/qlora.yaml slurm/train_a100.sbatch
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output
+      description: The traceback, or the end of the job's log in logs/.
+      render: text
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it ran
+      options:
+        - Laptop
+        - NYU Torch, A100 node
+        - NYU Torch, L4 node
+        - NYU Torch, other node
+        - GitHub Actions CI
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - data
+        - retrieval
+        - reranking
+        - training
+        - evaluation
+        - serving
+        - scripts or configs
+        - Slurm jobs or HPC setup
+        - CI or tooling
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Git commit
+      description: The output of `git rev-parse --short HEAD`.
+    validations:
+      required: true
+  - type: input
+    id: job
+    attributes:
+      label: Slurm job ID
+      description: If it ran on the cluster.

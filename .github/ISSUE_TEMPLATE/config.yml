@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Task board (TASKS.md)
+    url: https://github.com/CHANGE_ME/docsearch-qlora/blob/main/TASKS.md
+    about: Tasks already on the board need no issue. Claim them there with a board commit.
+  - name: Contributing guide
+    url: https://github.com/CHANGE_ME/docsearch-qlora/blob/main/CONTRIBUTING.md
+    about: How to claim a task, name a branch, write commits and open a pull request.

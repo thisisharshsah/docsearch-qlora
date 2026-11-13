@@ -1,0 +1,66 @@
+name: Task
+description: Propose a task for the board, or discuss one already in TASKS.md.
+title: "[T??] "
+labels: ["task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The board is `TASKS.md`. Tasks already on it need no issue: claim them with a board commit, as `TASKS.md` and `CONTRIBUTING.md` explain. Use this form for a new task, or for one that needs discussion first.
+  - type: input
+    id: task-id
+    attributes:
+      label: Task ID
+      description: The ID in TASKS.md (T01, T02, …), or "new" for a task to add to the board.
+      placeholder: T10
+    validations:
+      required: true
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Milestone
+      options:
+        - "M0 — Setup: team workflow and NYU Torch HPC"
+        - "M1 — FiQA data prep and BM25 retrieval"
+        - "M2 — QLoRA training of Qwen3-1.7B on A100"
+        - "M3 — Reranking and evaluation on FiQA"
+        - "M4 — L4 latency and memory benchmark"
+        - "M5 — Serving and demo"
+        - "M6 — SciFact, ACORD and larger models"
+        - "M7 — Final report and presentation"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What needs doing
+      description: The work, and why the project needs it.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: What must hold before the pull request that finishes the task is merged.
+      placeholder: |
+        - Test nDCG@10 within 1 point of the BEIR BM25 reference
+        - A row in docs/experiments.md
+    validations:
+      required: true
+  - type: input
+    id: depends-on
+    attributes:
+      label: Depends on
+      description: Task IDs that must be Done first.
+      placeholder: T08, T09
+  - type: input
+    id: owner
+    attributes:
+      label: Proposed owner
+      description: GitHub handle, or leave empty for Unassigned.
+      placeholder: "@handle"
+  - type: input
+    id: due
+    attributes:
+      label: Due date
+      placeholder: YYYY-MM-DD

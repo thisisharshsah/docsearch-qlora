@@ -1,0 +1,36 @@
+# Code owners: GitHub asks them to review every pull request that changes their paths.
+# The last matching pattern wins. Each line lists the area's owner, then a backup, so another
+# member is still asked when the owner opens the pull request (GitHub never asks the author).
+# Areas match TEAM.md. Replace the CHANGE_ME handles with GitHub handles (task T04).
+
+# Default for everything not listed below
+*                               @CHANGE_ME_member1 @CHANGE_ME_member2
+
+# Data
+/src/docsearch/data/            @CHANGE_ME_member1 @CHANGE_ME_member2
+/configs/datasets/              @CHANGE_ME_member1 @CHANGE_ME_member2
+
+# Retrieval (BM25)
+/src/docsearch/retrieval/       @CHANGE_ME_member1 @CHANGE_ME_member2
+/scripts/retrieve_bm25.py       @CHANGE_ME_member1 @CHANGE_ME_member2
+
+# Evaluation
+/src/docsearch/evaluation/      @CHANGE_ME_member1 @CHANGE_ME_member2
+/scripts/evaluate.py            @CHANGE_ME_member1 @CHANGE_ME_member2
+
+# Reranking
+/src/docsearch/reranking/       @CHANGE_ME_member2 @CHANGE_ME_member1
+/scripts/rerank.py              @CHANGE_ME_member2 @CHANGE_ME_member1
+/configs/models/                @CHANGE_ME_member2 @CHANGE_ME_member1
+
+# Training
+/src/docsearch/training/        @CHANGE_ME_member2 @CHANGE_ME_member1
+/scripts/train.py               @CHANGE_ME_member2 @CHANGE_ME_member1
+/configs/training/              @CHANGE_ME_member2 @CHANGE_ME_member1
+/slurm/train_a100.sbatch        @CHANGE_ME_member2 @CHANGE_ME_member1
+
+# Serving and benchmarks
+/src/docsearch/serving/         @CHANGE_ME_member1 @CHANGE_ME_member2
+/scripts/benchmark.py           @CHANGE_ME_member1 @CHANGE_ME_member2
+/configs/benchmark/             @CHANGE_ME_member1 @CHANGE_ME_member2
+/slurm/bench_l4.sbatch          @CHANGE_ME_member1 @CHANGE_ME_member2

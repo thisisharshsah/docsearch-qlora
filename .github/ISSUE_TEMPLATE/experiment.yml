@@ -1,0 +1,107 @@
+name: Experiment
+description: Plan a training, evaluation, profiling or benchmark run before submitting it to the cluster.
+title: "[exp] "
+labels: ["experiment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Plan the run here, then follow `docs/experiments/README.md`: commit the configs and a run note (from `docs/experiments/run_template.md`) on the task's `exp/` branch (e.g. `exp/T14-qlora-fiqa`), submit with the templates in `slurm/`, and add a row to `docs/experiments.md` when it finishes.
+  - type: input
+    id: task-id
+    attributes:
+      label: Task ID
+      description: The task in TASKS.md this run belongs to.
+      placeholder: T14
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question and expected result
+      description: What the run answers, and the result you expect.
+      placeholder: Does QLoRA on a 4-bit base stay within 1 nDCG@10 point of LoRA on a 16-bit base on FiQA dev?
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of run
+      options:
+        - BM25 retrieval
+        - Training (A100)
+        - Reranking and evaluation
+        - Baseline reranker
+        - Latency and memory benchmark (L4)
+        - Profiling
+    validations:
+      required: true
+  - type: dropdown
+    id: datasets
+    attributes:
+      label: Datasets
+      multiple: true
+      options:
+        - FiQA
+        - SciFact
+        - ACORD
+    validations:
+      required: true
+  - type: dropdown
+    id: models
+    attributes:
+      label: Models
+      multiple: true
+      options:
+        - Qwen3-1.7B
+        - Qwen3-4B
+        - Qwen3-8B
+        - RankLLaMA-13B
+        - monoT5-3B
+        - BM25 only
+    validations:
+      required: true
+  - type: dropdown
+    id: method
+    attributes:
+      label: Method and precision
+      multiple: true
+      options:
+        - Zero-shot (no adapter)
+        - LoRA on a 16-bit base
+        - QLoRA on a 4-bit NF4 base
+        - 16-bit inference
+        - 8-bit inference
+        - 4-bit inference
+  - type: textarea
+    id: command
+    attributes:
+      label: Configs and command
+      description: The config files, any overrides and the exact sbatch command.
+      render: bash
+      placeholder: sbatch --export=ALL,TRAIN_CFG=configs/training/qlora.yaml slurm/train_a100.sbatch
+    validations:
+      required: true
+  - type: checkboxes
+    id: metrics
+    attributes:
+      label: Metrics to record
+      options:
+        - label: nDCG@10, Recall@100 and MRR@10
+        - label: Peak GPU memory
+        - label: Training time (GPU-hours)
+        - label: Latency per query (median and p95) and documents per second
+        - label: Energy per query
+  - type: input
+    id: budget
+    attributes:
+      label: GPU budget
+      description: GPU type, number of jobs and hours per job.
+      placeholder: A100, 3 seeds, 6 h each
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: Success criteria
+      description: The result that counts as done, and what happens next if it fails.

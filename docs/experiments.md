@@ -1,0 +1,31 @@
+# Experiment log
+
+One row per finished run, failed runs included, added at the bottom in the run's pull request.
+The report's tables are built from this file, so a logged number never changes: if a run turns
+out wrong, strike its row through (`~~...~~`), say why in its run note, and log the corrected run
+as a new row. How to plan, run and log an experiment:
+[experiments/README.md](experiments/README.md).
+
+| Column | What goes in it |
+| --- | --- |
+| Run ID | `YYYY-MM-DD-<task ID>-<short name>`, e.g. `2026-11-20-T14-qlora-fiqa`, linked to its note in `experiments/runs/` |
+| Task | Task ID in [TASKS.md](../TASKS.md), e.g. `T14` |
+| Dataset | Dataset and split, e.g. `FiQA test` |
+| System | Model and method, e.g. `Qwen3-1.7B QLoRA`, `RankLLaMA-13B`, `BM25` |
+| Precision | Weights at inference: `16-bit`, `8-bit` or `4-bit` |
+| Seeds | How many; the metrics are the mean ± std over them |
+| nDCG@10, R@100, MRR@10 | From `src/docsearch/evaluation`, on the same BM25 top 100 |
+| Peak mem (GB) | Peak GPU memory, KV cache included |
+| p50 / p95 (ms) | Latency per query; L4 benchmark runs only |
+| Docs/s | Documents scored per second; L4 benchmark runs only |
+| J/query | Energy per query; L4 benchmark runs only |
+| GPU-h | Training time in GPU-hours |
+| GPU | e.g. `L4 24GB`, `A100 40GB` |
+| Commit | Short hash of the commit the run used |
+| Job | Slurm job IDs |
+| Notes | `failed` with the reason, or anything a reader needs |
+
+Write `—` in a column that doesn't apply.
+
+| Run ID | Task | Dataset | System | Precision | Seeds | nDCG@10 | R@100 | MRR@10 | Peak mem (GB) | p50 / p95 (ms) | Docs/s | J/query | GPU-h | GPU | Commit | Job | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
