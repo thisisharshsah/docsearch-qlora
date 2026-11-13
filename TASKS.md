@@ -14,7 +14,7 @@ Order of work, as in the proposal: FiQA end to end first (M1 to M5), then SciFac
 larger models (M6), then the final report (M7). Every number goes in the experiment log,
 [docs/experiments.md](docs/experiments.md).
 
-## M0 — Setup: team workflow and NYU HPC (Burst)
+## M0. Setup: team workflow and NYU HPC (Burst)
 
 | ID | Task | Owner | Status | Depends on | Due | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ larger models (M6), then the final report (M7). Every number goes in the experim
 | T06 | Torch environment per `docs/hpc_guide.md`: Python 3.11 venv on /scratch, `pip install -e ".[dev]"`, Hugging Face cache on /scratch, `.env` with `HF_TOKEN`, `data/`, `checkpoints/` and `results/` linked to /scratch | Unassigned | Todo | T05 | TBD | On a GPU node, `import torch, transformers, peft, bitsandbytes, vllm, pyserini` works, `torch.cuda.is_available()` is `True` and `java -version` reports 21 (needed by Pyserini) |
 | T07 | Slurm templates: replace `--account=CHANGE_ME` in `slurm/*.sbatch`; check the A100 and L4 GPU names (`gpu:a100`, `gpu:l4`) and partitions with `sinfo` | Unassigned | Todo | T06 | TBD | A smoke job from each template shows the expected GPU in `nvidia-smi`; login host, partitions and GPU names written into `docs/hpc_guide.md` |
 
-## M1 — FiQA data prep and BM25 retrieval
+## M1. FiQA data prep and BM25 retrieval
 
 | ID | Task | Owner | Status | Depends on | Due | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ larger models (M6), then the final report (M7). Every number goes in the experim
 | T10 | BM25 retrieval: Pyserini index of the FiQA corpus; top 100 per query for train, dev and test with `scripts/retrieve_bm25.py`, saved as TREC run files | `@thisisharshsah` | Done | T08, T09 | TBD | Test nDCG@10 within 1 point of the BEIR BM25 reference (0.236); Recall@100 recorded; row in the experiment log |
 | T11 | Training data: query, positive and BM25 hard-negative examples from the FiQA train split | `@thisisharshsah` | Done | T10 | TBD | Fixed seed; no dev or test query in the training data; negatives per query set in the training config; counts logged |
 
-## M2 — QLoRA training of Qwen3-1.7B on A100
+## M2. QLoRA training of Qwen3-1.7B on A100
 
 | ID | Task | Owner | Status | Depends on | Due | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ larger models (M6), then the final report (M7). Every number goes in the experim
 | T14 | Full FiQA QLoRA training on one A100 with `slurm/train_a100.sbatch`, 3 seeds | Unassigned | Todo | T13 | TBD | Adapters in `checkpoints/` with their configs and git commit; peak GPU memory, training time and dev nDCG@10 in the experiment log |
 | T15 | LoRA on a 16-bit (bf16) base with the same data and settings, for comparison | Unassigned | Todo | T14 | TBD | Peak memory, training time and dev nDCG@10 logged next to T14 |
 
-## M3 — Reranking and evaluation on FiQA
+## M3. Reranking and evaluation on FiQA
 
 | ID | Task | Owner | Status | Depends on | Due | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ larger models (M6), then the final report (M7). Every number goes in the experim
 | T18 | Baselines on the same BM25 top 100: RankLLaMA-13B at 16-bit on an A100, and monoT5-3B | Unassigned | Todo | T07, T09, T10 | TBD | Run files and metrics logged; checkpoints, prompt and maximum length recorded in a run note |
 | T19 | Significance and success check: paired per-query tests against BM25 and RankLLaMA-13B | Unassigned | Todo | T17, T18 | TBD | Results table with p-values that states whether QLoRA Qwen3-1.7B is within 1 nDCG@10 point of RankLLaMA-13B |
 
-## M4 — L4 latency and memory benchmark
+## M4. L4 latency and memory benchmark
 
 | ID | Task | Owner | Status | Depends on | Due | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ larger models (M6), then the final report (M7). Every number goes in the experim
 | T23 | Profiling with PyTorch Profiler and Nsight Systems; roofline for the prefill-heavy scoring | Unassigned | Todo | T21 | TBD | Top kernels, the bottleneck and the roofline speed limit written up in a run note |
 | T24 | Optimizations one at a time: prefix caching, batch size, CUDA graphs, 20 vs 100 candidates | Unassigned | Todo | T23 | TBD | Each change measured against the same baseline; changes in latency, memory and nDCG@10 logged |
 
-## M5 — Serving and demo
+## M5. Serving and demo
 
 | ID | Task | Owner | Status | Depends on | Due | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ larger models (M6), then the final report (M7). Every number goes in the experim
 | T26 | End-to-end search: query, BM25 top k, rerank, ranked documents with latency and peak memory | Unassigned | Todo | T10, T25 | TBD | One command starts it on an L4 node and answers a FiQA query with the top 10 documents |
 | T27 | Demo: a live query at 16-bit vs 4-bit on one L4, and the accuracy, latency and memory trade-off chart | Unassigned | Todo | T21, T26 | TBD | Chart made by a script from logged results; demo rehearsed end to end |
 
-## M6 — SciFact, ACORD and larger models (after FiQA end to end)
+## M6. SciFact, ACORD and larger models (after FiQA end to end)
 
 | ID | Task | Owner | Status | Depends on | Due | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ larger models (M6), then the final report (M7). Every number goes in the experim
 | T30 | LoRA vs QLoRA on Qwen3-4B and Qwen3-8B | Unassigned | Todo | T15, T21 | TBD | Peak memory, training time and nDCG@10 per model; answers whether a 4-bit 8B model outranks a 16-bit 1.7B model at equal latency |
 | T31 | Baselines and the L4 benchmark on SciFact and ACORD | Unassigned | Todo | T18, T21, T28 | TBD | The FiQA results tables repeated for all three datasets |
 
-## M7 — Final report and presentation
+## M7. Final report and presentation
 
 | ID | Task | Owner | Status | Depends on | Due | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- | --- |

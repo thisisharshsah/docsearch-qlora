@@ -20,14 +20,14 @@ body:
     attributes:
       label: Milestone
       options:
-        - "M0 — Setup: team workflow and NYU Torch HPC"
-        - "M1 — FiQA data prep and BM25 retrieval"
-        - "M2 — QLoRA training of Qwen3-1.7B on A100"
-        - "M3 — Reranking and evaluation on FiQA"
-        - "M4 — L4 latency and memory benchmark"
-        - "M5 — Serving and demo"
-        - "M6 — SciFact, ACORD and larger models"
-        - "M7 — Final report and presentation"
+        - "M0. Setup: team workflow and NYU HPC (Burst)"
+        - "M1. FiQA data prep and BM25 retrieval"
+        - "M2. QLoRA training of Qwen3-1.7B on A100"
+        - "M3. Reranking and evaluation on FiQA"
+        - "M4. L4 latency and memory benchmark"
+        - "M5. Serving and demo"
+        - "M6. SciFact, ACORD and larger models"
+        - "M7. Final report and presentation"
     validations:
       required: true
   - type: textarea

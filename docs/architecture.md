@@ -12,9 +12,9 @@ query ──► BM25 (Pyserini / rank_bm25) ──► top-k candidates (k=100)
                                     reranked list ──► nDCG@10, R@100, MRR@10
 ```
 
-1. **First stage — BM25.** Cheap lexical retrieval over the full corpus; sets the recall ceiling
+1. **First stage: BM25.** Cheap lexical retrieval over the full corpus; sets the recall ceiling
    (R@100) for everything downstream.
-2. **Second stage — reranker.** A Qwen3 causal LM scores each `(query, document)` pair as
+2. **Second stage: reranker.** A Qwen3 causal LM scores each `(query, document)` pair as
    `logit("yes") - logit("no")`. Only LoRA adapters are trained; the base can be loaded in 4-bit
    NF4 (QLoRA) to fit the 24 GB L4 budget.
 
