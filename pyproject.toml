@@ -22,7 +22,7 @@ dependencies = [
 # Cluster: training, reranking and serving on A100/L4.
 gpu = [
     "torch>=2.3",
-    "transformers>=4.51",
+    "transformers>=5.0",
     "peft>=0.11",
     "bitsandbytes>=0.43",
     "vllm>=0.8",

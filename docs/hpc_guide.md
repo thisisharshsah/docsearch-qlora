@@ -61,7 +61,8 @@ The templates in `slurm/` already use the course account `ece_gy_9143_b-2026fa`.
 sbatch slurm/smoke_gpu.sbatch                         # T07: GPU, account and env check
 sbatch --export=ALL,LIMIT=5 slurm/rerank.sbatch       # 5-query reranking smoke run
 sbatch slurm/rerank.sbatch                            # zero-shot Qwen3-1.7B on FiQA test, one L4
-sbatch slurm/train_a100.sbatch                        # QLoRA training on one A100
+sbatch --export=ALL,SMOKE=1 slurm/train_a100.sbatch   # 50-step QLoRA smoke run on one A100
+sbatch --export=ALL,SEED=42 slurm/train_a100.sbatch   # full QLoRA run for one seed
 sbatch slurm/bench_l4.sbatch                          # latency / memory on one L4
 
 squeue -u $USER                     # queue status

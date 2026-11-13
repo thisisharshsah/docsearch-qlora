@@ -2,7 +2,7 @@
 # Rerank BM25 candidates on one NVIDIA L4 (NYU Burst cluster, partition g2-standard-12) (T16, T17, T21).
 #
 # Zero-shot FiQA test:   sbatch slurm/rerank.sbatch
-# With an adapter:       sbatch --export=ALL,ADAPTER=checkpoints/qwen3_1.7b_qlora_fiqa slurm/rerank.sbatch
+# With an adapter:       sbatch --export=ALL,ADAPTER=checkpoints/qwen3_1.7b_qlora_fiqa/seed42 slurm/rerank.sbatch
 # 4-bit base:            sbatch --export=ALL,PRECISION=4bit slurm/rerank.sbatch
 # Smoke run (5 queries): sbatch --export=ALL,LIMIT=5 --time=00:20:00 slurm/rerank.sbatch
 # On an A100 instead:    sbatch --partition=c12m85-a100-1 slurm/rerank.sbatch

@@ -20,4 +20,4 @@ prompt:
 inference:
   engine: transformers     # transformers | vllm
   batch_size: 32
-  adapter_path: checkpoints/qwen3_1.7b_qlora_fiqa
+  adapter_path: checkpoints/qwen3_1.7b_qlora_fiqa/seed42

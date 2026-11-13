@@ -10,6 +10,10 @@ line under Unreleased; a release moves those lines under a new version heading.
 
 ### Added
 
+- QLoRA / LoRA training of the reranker (`docsearch.training`, `scripts/train.py`): softmax loss over
+  each query's positive and BM25 hard negatives; saves the adapter and `run_info.json` (loss curve,
+  time, peak memory, dev metrics); `--smoke` runs 50 steps. `slurm/train_a100.sbatch` takes `SMOKE`
+  and `SEED` and builds the training data on first use. Tested on CPU only so far (T13).
 - Yes/no relevance prompt and P(yes) score (`docsearch.reranking.prompt`) and a batched reranker
   with bf16/8-bit/4-bit bases, optional LoRA adapter, per-query latency and peak GPU memory;
   `scripts/rerank.py` writes the run, metrics and timings (T12, T16).
@@ -35,6 +39,8 @@ line under Unreleased; a release moves those lines under a new version heading.
 
 ### Changed
 
+- The `gpu` extra needs `transformers>=5.0`; adapters are saved per seed, so the default adapter
+  path is `checkpoints/qwen3_1.7b_qlora_fiqa/seed42` (T13).
 - Slurm templates use the course account and Burst partitions (`g2-standard-12` L4, `c12m85-a100-1` A100); `docs/hpc_guide.md` rewritten for the Burst cluster (T07).
 - Core dependencies are now CPU-only; torch, transformers, peft, bitsandbytes and vllm moved to the
   `gpu` extra and Pyserini to the `pyserini` extra; CI installs `.[dev]` (T08).
