@@ -31,3 +31,4 @@ Write `—` in a column that doesn't apply.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [2026-11-13-T10-bm25-fiqa](experiments/runs/2026-11-13-T10-bm25-fiqa.md) | T10 | FiQA test | BM25 (native) | — | — | 0.2363 | 0.5394 | 0.2963 | — | — | — | — | — | CPU | c87d6bf | — | Matches BEIR 0.236 |
 | [2026-11-13-T10-bm25-fiqa](experiments/runs/2026-11-13-T10-bm25-fiqa.md) | T10 | FiQA dev | BM25 (native) | — | — | 0.2585 | 0.5058 | 0.3129 | — | — | — | — | — | CPU | c87d6bf | — | |
+| [2026-11-13-T16-zeroshot-fiqa](experiments/runs/2026-11-13-T16-zeroshot-fiqa.md) | T16 | FiQA test | Qwen3-1.7B zero-shot | 16-bit | 1 | 0.1771 | 0.5394 | 0.2139 | 5.97 | 1336 / 1507 | 76.0 | — | — | A100 40GB | e5dd5eb+fix | OOD session 30989 | Below BM25; 24 GB cap |

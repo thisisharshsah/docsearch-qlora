@@ -29,6 +29,10 @@ line under Unreleased; a release moves those lines under a new version heading.
 - "How to claim a task" section in `TASKS.md`, and a guide to updating `TASKS.md` and
   `CHANGELOG.md` in `CONTRIBUTING.md` (T02).
 
+### Fixed
+
+- Reranker ranks by log-odds of yes instead of P(yes), which saturated to 0/1 in float32 and tied scores (T16).
+
 ### Changed
 
 - Slurm templates use the course account and Burst partitions (`g2-standard-12` L4, `c12m85-a100-1` A100); `docs/hpc_guide.md` rewritten for the Burst cluster (T07).

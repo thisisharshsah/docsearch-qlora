@@ -1,7 +1,8 @@
 """Yes/no relevance prompt and score, shared by training and reranking (T12).
 
 The model reads one (query, document) pair in a chat turn with thinking disabled and is scored on
-its next token: score = P(yes) / (P(yes) + P(no)) = sigmoid(logit_yes - logit_no).
+its next token: P(yes) / (P(yes) + P(no)) = sigmoid(logit_yes - logit_no). Rankings use the
+log-odds logit_yes - logit_no, which has the same order but never saturates.
 """
 
 from __future__ import annotations

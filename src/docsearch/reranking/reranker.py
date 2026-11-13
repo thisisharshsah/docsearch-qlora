@@ -117,7 +117,12 @@ class YesNoReranker:
         return next(self.model.parameters()).device
 
     def score_texts(self, texts: Sequence[str]) -> list[float]:
-        """P(yes) for each rendered prompt; batches are length-sorted to cut padding."""
+        """Log-odds of "yes" for each rendered prompt; batches are length-sorted to cut padding.
+
+        Ranking uses logit_yes - logit_no, which orders documents exactly like
+        P(yes) / (P(yes) + P(no)) but does not saturate to 0 or 1 in float32, where ties
+        would scramble the ranking.
+        """
         import torch
 
         order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
@@ -134,7 +139,7 @@ class YesNoReranker:
                 # left padding: positions must count real tokens only, or scores depend on the batch
                 pos = (enc["attention_mask"].cumsum(-1) - 1).clamp(min=0)
                 logits = self.model(**enc, position_ids=pos, logits_to_keep=1).logits[:, -1].float()
-                p = torch.sigmoid(logits[:, self.yes_id] - logits[:, self.no_id]).tolist()
+                p = (logits[:, self.yes_id] - logits[:, self.no_id]).tolist()  # log-odds of yes
                 for i, s in zip(idx, p, strict=True):
                     scores[i] = s
         return scores

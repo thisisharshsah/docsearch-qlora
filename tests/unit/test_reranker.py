@@ -1,5 +1,7 @@
 """Reranker on a tiny random Qwen3; skipped where torch/transformers aren't installed (CI)."""
 
+import math
+
 import pytest
 
 torch = pytest.importorskip("torch")
@@ -44,7 +46,7 @@ def reranker() -> YesNoReranker:
     return YesNoReranker(model, tok, prompt, batch_size=2)
 
 
-def test_scores_are_probabilities_and_batch_invariant(reranker: YesNoReranker) -> None:
+def test_scores_are_finite_log_odds_and_batch_invariant(reranker: YesNoReranker) -> None:
     docs = ["index funds", "bond rates rise and fall in the market", "the market", "bond"]
     small = reranker.score("what are index funds", docs)
     reranker.batch_size = 4
@@ -52,7 +54,8 @@ def test_scores_are_probabilities_and_batch_invariant(reranker: YesNoReranker) -
         big = reranker.score("what are index funds", docs)
     finally:
         reranker.batch_size = 2
-    assert all(0.0 < s < 1.0 for s in small)
+    assert all(math.isfinite(s) for s in small)
+    assert len(set(small)) == len(small)  # no saturation ties
     assert big == pytest.approx(small, abs=1e-5)  # padding must not change a score
 
 
