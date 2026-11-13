@@ -21,7 +21,7 @@ Evaluated on **FiQA**, **SciFact** and **ACORD**, with two hard targets:
 ```
 src/docsearch/      package: data, retrieval, reranking, training, evaluation, serving
 configs/            YAML configs: datasets, models, training, benchmark
-scripts/            CLIs: retrieve_bm25, train, rerank, evaluate, benchmark
+scripts/            CLIs: retrieve_bm25, evaluate, build_training_data, train, rerank, benchmark
 slurm/              NYU HPC job templates (A100 training, L4 benchmarking)
 tests/              unit and integration tests
 docs/               architecture, experiment protocol, HPC guide
@@ -35,8 +35,15 @@ data/ checkpoints/ results/   local artifacts (gitignored)
 python3.11 -m venv .venv && source .venv/bin/activate
 make install        # editable install with dev extras + pre-commit hooks
 cp .env.example .env
+# on the cluster: pip install -e ".[dev,gpu,pyserini]"
 
-python scripts/retrieve_bm25.py --dataset configs/datasets/fiqa.yaml
+# FiQA data (BEIR layout) into data/raw/fiqa
+curl -L https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/fiqa.zip -o data/fiqa.zip
+unzip -q data/fiqa.zip -d data/raw
+
+python scripts/retrieve_bm25.py --dataset configs/datasets/fiqa.yaml --split train --split dev --split test
+python scripts/evaluate.py --dataset configs/datasets/fiqa.yaml --run results/runs/fiqa/bm25_native_test.trec
+python scripts/build_training_data.py --dataset configs/datasets/fiqa.yaml
 python scripts/train.py --model configs/models/qwen3_1.7b.yaml --training configs/training/qlora.yaml
 python scripts/rerank.py --dataset configs/datasets/fiqa.yaml --model configs/models/qwen3_1.7b.yaml
 python scripts/evaluate.py --dataset configs/datasets/fiqa.yaml

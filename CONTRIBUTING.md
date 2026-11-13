@@ -27,7 +27,7 @@ cp .env.example .env  # HF_TOKEN etc.; .env is gitignored
 
 The full install pulls in torch, vLLM and Pyserini, which are meant for the Linux GPU nodes. On a
 laptop, the tools CI uses are enough for linting and unit tests:
-`pip install ruff pytest pyyaml typer pre-commit && pre-commit install`.
+`pip install -e ".[dev]" && pre-commit install`.
 
 | Command | What it does |
 | --- | --- |

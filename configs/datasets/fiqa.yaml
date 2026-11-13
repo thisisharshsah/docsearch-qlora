@@ -1,8 +1,6 @@
 name: fiqa
-source: huggingface
-hf_corpus: BeIR/fiqa
-hf_queries: BeIR/fiqa
-hf_qrels: BeIR/fiqa-qrels
+source: beir             # BEIR folder layout: corpus.jsonl, queries.jsonl, qrels/<split>.tsv
+download_url: https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/fiqa.zip
 splits:
   train: train
   dev: dev
@@ -12,10 +10,12 @@ paths:
   raw: data/raw/fiqa
   processed: data/processed/fiqa
   bm25_index: data/indexes/fiqa
-  bm25_run: results/runs/fiqa_bm25_test.trec
+  runs: results/runs/fiqa            # run files: bm25_<backend>_<split>.trec
+  training: data/processed/fiqa/train_groups.jsonl
 
 bm25:
-  backend: pyserini      # pyserini | rank_bm25
+  backend: native        # native (NumPy/SciPy, laptop) | pyserini (Lucene, Java 21, cluster)
+  pyserini_index: beir-v1.0.0-fiqa.flat   # prebuilt name or local index path
   k1: 0.9
   b: 0.4
   top_k: 100

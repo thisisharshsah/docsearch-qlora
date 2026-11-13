@@ -59,10 +59,10 @@ larger models (M6), then the final report (M7). Every number goes in the experim
 
 | ID | Task | Owner | Status | Depends on | Due | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- | --- |
-| T08 | FiQA data prep: download the BEIR FiQA-2018 corpus, queries and qrels; loader in `src/docsearch/data` driven by `configs/datasets/fiqa.yaml` | Unassigned | Todo | T01 | TBD | Loader returns corpus, queries and qrels for train, dev and test; counts match BEIR (57,638 documents, 648 test queries); unit test on a tiny fixture |
-| T09 | Evaluation harness: nDCG@10, Recall@100 and MRR@10 with `ir_measures` in `src/docsearch/evaluation`, run by `scripts/evaluate.py` | Unassigned | Todo | T08 | TBD | Unit test against a hand-computed toy run; every system in M1–M6 is scored by this one code path |
-| T10 | BM25 retrieval: Pyserini index of the FiQA corpus; top 100 per query for train, dev and test with `scripts/retrieve_bm25.py`, saved as TREC run files | Unassigned | Todo | T08, T09 | TBD | Test nDCG@10 within 1 point of the BEIR BM25 reference (0.236); Recall@100 recorded; row in the experiment log |
-| T11 | Training data: query, positive and BM25 hard-negative examples from the FiQA train split | Unassigned | Todo | T10 | TBD | Fixed seed; no dev or test query in the training data; negatives per query set in the training config; counts logged |
+| T08 | FiQA data prep: download the BEIR FiQA-2018 corpus, queries and qrels; loader in `src/docsearch/data` driven by `configs/datasets/fiqa.yaml` | `@thisisharshsah` | Done | T01 | TBD | Loader returns corpus, queries and qrels for train, dev and test; counts match BEIR (57,638 documents, 648 test queries); unit test on a tiny fixture |
+| T09 | Evaluation harness: nDCG@10, Recall@100 and MRR@10 with `ir_measures` in `src/docsearch/evaluation`, run by `scripts/evaluate.py` | `@thisisharshsah` | Done | T08 | TBD | Unit test against a hand-computed toy run; every system in M1–M6 is scored by this one code path |
+| T10 | BM25 retrieval: Pyserini index of the FiQA corpus; top 100 per query for train, dev and test with `scripts/retrieve_bm25.py`, saved as TREC run files | `@thisisharshsah` | Done | T08, T09 | TBD | Test nDCG@10 within 1 point of the BEIR BM25 reference (0.236); Recall@100 recorded; row in the experiment log |
+| T11 | Training data: query, positive and BM25 hard-negative examples from the FiQA train split | `@thisisharshsah` | Done | T10 | TBD | Fixed seed; no dev or test query in the training data; negatives per query set in the training config; counts logged |
 
 ## M2 — QLoRA training of Qwen3-1.7B on A100
 

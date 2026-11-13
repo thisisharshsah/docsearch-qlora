@@ -10,6 +10,11 @@ line under Unreleased; a release moves those lines under a new version heading.
 
 ### Added
 
+- FiQA BEIR loader (`docsearch.data`), evaluation harness on `ir_measures` (nDCG@10, R@100,
+  MRR@10), BM25 retrieval with a NumPy/SciPy Lucene-formula backend and a Pyserini backend, TREC
+  run files, and BM25 hard-negative training groups (`scripts/build_training_data.py`); FiQA test
+  BM25 nDCG@10 0.236, matching BEIR (T08, T09, T10, T11).
+
 - Team workflow: task board (`TASKS.md`), contributing guide, pull request template, task, bug and
   experiment issue forms, `CODEOWNERS`, team page (`TEAM.md`), experiment log
   (`docs/experiments.md`), decision records (`docs/decisions.md`, ADR 0001: stack choices) and
@@ -19,6 +24,8 @@ line under Unreleased; a release moves those lines under a new version heading.
 
 ### Changed
 
+- Core dependencies are now CPU-only; torch, transformers, peft, bitsandbytes and vllm moved to the
+  `gpu` extra and Pyserini to the `pyserini` extra; CI installs `.[dev]` (T08).
 - Task IDs are now `T01`–`T35` instead of `M0-1` style, and statuses are `Todo`, `In Progress`,
   `In Review` and `Done`; branches are named like `feat/T10-bm25-fiqa` (T02).
 - `TEAM.md` moved to the repo root and the pull request template to

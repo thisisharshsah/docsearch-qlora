@@ -25,7 +25,7 @@ WORKDIR /workspace
 # Install dependencies first so this layer is cached between code changes
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN pip install --upgrade pip && pip install -e ".[dev]"
+RUN pip install --upgrade pip && pip install -e ".[dev,gpu]"
 
 COPY configs ./configs
 COPY scripts ./scripts

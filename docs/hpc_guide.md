@@ -24,7 +24,7 @@ export SCRATCH_ROOT=/scratch/$USER/docsearch-qlora
 mkdir -p "$SCRATCH_ROOT"
 python3.11 -m venv "$SCRATCH_ROOT/.venv"     # or a conda env / Singularity overlay
 source "$SCRATCH_ROOT/.venv/bin/activate"
-pip install -e ".[dev]"
+pip install -e ".[dev,gpu,pyserini]"
 
 cp .env.example .env    # add HF_TOKEN etc.
 ```

@@ -20,11 +20,11 @@ jobs:
           python-version: "3.11"
           cache: pip
 
-      # Heavy GPU dependencies (torch, vllm, pyserini) are not needed for lint and unit tests.
-      - name: Install lint/test dependencies
+      # Core and dev extras only; the gpu and pyserini extras are not needed for lint and tests.
+      - name: Install package with dev extras
         run: |
           python -m pip install --upgrade pip
-          pip install ruff pytest pyyaml typer
+          pip install -e ".[dev]"
 
       - name: Ruff lint
         run: ruff check src scripts tests
