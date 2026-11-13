@@ -1,25 +1,29 @@
-# NYU HPC guide (Torch)
+# NYU HPC guide (Burst cluster)
 
-Facts below are from the NYU RTS docs (services.rt.nyu.edu/docs/hpc); check them if a step fails.
+The course runs on NYU's Burst cluster (Google Cloud nodes behind NYU HPC), not on Torch's own
+GPUs. Burst and Torch have separate file systems.
 
 | Item | Value |
 | --- | --- |
-| Login | `ssh <netid>@login.torch.hpc.nyu.edu` (NYU VPN off campus; Microsoft device-login 2FA) |
-| Web portal | Open OnDemand at `https://ood.torch.hpc.nyu.edu` (VPN), shell under Clusters |
-| Slurm account | `torch_pr_<...>` from an allocation at projects.hpc.nyu.edu; list yours with `my_slurm_accounts` |
-| GPUs | H200, L40S, B200, RTX Pro 6000, H100, A100; **no L4** |
-| GPU request | `--gres=gpu:1 --constraint=<type>` (e.g. `l40s`, `a100`); don't name partitions |
+| Web portal | Open OnDemand at `https://ood.burst.hpc.nyu.edu` (NYU VPN): Jupyter and Code Server sessions with a terminal |
+| SSH | `ssh <netid>@login.torch.hpc.nyu.edu`, then `ssh burst` (or `ProxyJump` in `~/.ssh/config`) |
+| Slurm account | `ece_gy_9143_b-2026fa` |
+| L4 (24 GB) | partition `g2-standard-12`, `--gres=gpu:1` |
+| A100 | partition `c12m85-a100-1`, `--gres=gpu:1` (fallback when the L4 queue is long) |
+| Storage | `/scratch/$USER` for envs, caches, data and results; `$HOME` for code |
 
-**L4 target on Torch.** The proposal's 24 GB L4 is emulated on an L40S (same Ada Lovelace
-architecture, 48 GB) with `--memory-budget-gb 24`, which caps the process at 24 GB so anything
-that wouldn't fit an L4 fails the same way. Memory results transfer directly; latency on the
-L40S is faster than a real L4 (more bandwidth and compute), so latency numbers are reported as
-L40S numbers.
+**L4 target.** Benchmarks run on a real L4 (`g2-standard-12`). If only A100s are free, pass
+`--memory-budget-gb 24` (or `BUDGET_GB=24` to `slurm/rerank.sbatch`) so the 24 GB budget still
+holds; latency on an A100 is then reported as A100 latency.
 
 ## 1. Connect
 
+Easiest: open a JupyterLab session in Open OnDemand (account `ece_gy_9143_b-2026fa`, partition
+`g2-standard-12`, 1 GPU) and use File > New > Terminal. Over SSH:
+
 ```bash
 ssh <netid>@login.torch.hpc.nyu.edu
+ssh burst
 ```
 
 ## 2. One-time setup
@@ -51,14 +55,14 @@ done
 
 ## 3. Submit jobs
 
-Set `#SBATCH --account=` in every template in `slurm/` first (`my_slurm_accounts`).
+The templates in `slurm/` already use the course account `ece_gy_9143_b-2026fa`.
 
 ```bash
 sbatch slurm/smoke_gpu.sbatch                         # T07: GPU, account and env check
 sbatch --export=ALL,LIMIT=5 slurm/rerank.sbatch       # 5-query reranking smoke run
-sbatch slurm/rerank.sbatch                            # zero-shot Qwen3-1.7B on FiQA test, 24 GB cap
+sbatch slurm/rerank.sbatch                            # zero-shot Qwen3-1.7B on FiQA test, one L4
 sbatch slurm/train_a100.sbatch                        # QLoRA training on one A100
-sbatch slurm/bench_l4.sbatch                          # latency / memory, L40S capped at 24 GB
+sbatch slurm/bench_l4.sbatch                          # latency / memory on one L4
 
 squeue -u $USER                     # queue status
 tail -f logs/dsq-train-<jobid>.out  # follow a job's log
@@ -74,12 +78,12 @@ sbatch --export=ALL,TRAIN_CFG=configs/training/qlora.yaml slurm/train_a100.sbatc
 ## 4. Interactive debugging
 
 ```bash
-srun --account=torch_pr_<...> --gres=gpu:1 --constraint=l40s --cpus-per-task=4 --mem=32G \
+srun --account=ece_gy_9143_b-2026fa --partition=g2-standard-12 --gres=gpu:1 --cpus-per-task=4 --mem=32G \
      --time=01:00:00 --pty bash
 ```
 
 ## 5. Copy results back
 
 ```bash
-rsync -avz <netid>@login.torch.hpc.nyu.edu:/scratch/<netid>/docsearch-qlora/results/ ./results/
+rsync -avz burst:/scratch/<netid>/docsearch-qlora/results/ ./results/
 ```

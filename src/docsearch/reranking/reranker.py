@@ -46,7 +46,7 @@ class RerankStats:
 
 
 def cap_gpu_memory(budget_gb: float, device: int = 0) -> float:
-    """Limit this process to ``budget_gb`` of GPU memory, e.g. 24 to emulate an L4 on an L40S.
+    """Limit this process to ``budget_gb`` of GPU memory, e.g. 24 to emulate an L4 on an A100.
 
     Allocations past the cap raise out-of-memory, as they would on the smaller GPU. Returns the
     fraction of the device that was allowed.

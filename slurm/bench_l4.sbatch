@@ -5,13 +5,13 @@
 # Check `sinfo` / the NYU HPC docs for the current GPU names and partitions on your cluster.
 
 #SBATCH --job-name=dsq-bench-l4
-#SBATCH --account=torch_pr_CHANGE_ME     # list yours with: my_slurm_accounts
+#SBATCH --account=ece_gy_9143_b-2026fa
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=48G
+#SBATCH --mem=40G                      # g2-standard-12 nodes have 48 GB RAM
+#SBATCH --partition=g2-standard-12      # 1x NVIDIA L4 24 GB
 #SBATCH --gres=gpu:1
-#SBATCH --constraint=l40s               # Torch has no L4; benchmarks cap memory at 24 GB
 #SBATCH --time=02:00:00
 #SBATCH --exclusive                    # avoid noisy neighbours skewing latency
 #SBATCH --output=logs/%x-%j.out

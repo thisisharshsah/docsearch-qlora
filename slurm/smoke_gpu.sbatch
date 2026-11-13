@@ -1,13 +1,12 @@
 #!/bin/bash
-# GPU smoke test on NYU Torch (T07): checks the account, the GPU and the Python environment.
+# GPU smoke test on the NYU Burst cluster (T07): checks the account, the GPU and the Python env.
 # Submit from the repo root:   sbatch slurm/smoke_gpu.sbatch
-# Pick a GPU type:             sbatch --constraint=a100 slurm/smoke_gpu.sbatch
-# List your Slurm accounts:    my_slurm_accounts
+# On an A100 instead of an L4: sbatch --partition=c12m85-a100-1 slurm/smoke_gpu.sbatch
 
 #SBATCH --job-name=dsq-smoke
-#SBATCH --account=torch_pr_CHANGE_ME
+#SBATCH --account=ece_gy_9143_b-2026fa
+#SBATCH --partition=g2-standard-12      # 1x NVIDIA L4 24 GB
 #SBATCH --gres=gpu:1
-#SBATCH --constraint=l40s
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=00:15:00

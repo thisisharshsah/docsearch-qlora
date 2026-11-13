@@ -13,8 +13,8 @@ line under Unreleased; a release moves those lines under a new version heading.
 - Yes/no relevance prompt and P(yes) score (`docsearch.reranking.prompt`) and a batched reranker
   with bf16/8-bit/4-bit bases, optional LoRA adapter, per-query latency and peak GPU memory;
   `scripts/rerank.py` writes the run, metrics and timings (T12, T16).
-- Torch Slurm jobs: `slurm/smoke_gpu.sbatch` and `slurm/rerank.sbatch`; `--memory-budget-gb`
-  emulates the 24 GB L4 on an L40S, since Torch has no L4 (T07).
+- Slurm jobs for the NYU Burst cluster: `slurm/smoke_gpu.sbatch` and `slurm/rerank.sbatch` on an
+  L4 (`g2-standard-12`); `--memory-budget-gb` keeps the 24 GB budget when running on an A100 (T07).
 - `make data` / `scripts/download_data.py`: idempotent FiQA download with sha256 checks of the zip and every extracted file; datasets stay out of git (T08).
 - Midpoint checkpoint report (`docs/reports/midpoint/`): source script, Word file and PDF.
 - FiQA BEIR loader (`docsearch.data`), evaluation harness on `ir_measures` (nDCG@10, R@100,
@@ -31,7 +31,7 @@ line under Unreleased; a release moves those lines under a new version heading.
 
 ### Changed
 
-- Slurm templates request GPUs the Torch way (`--gres=gpu:1 --constraint=...`, `torch_pr_` accounts); `docs/hpc_guide.md` rewritten for Torch (T07).
+- Slurm templates use the course account and Burst partitions (`g2-standard-12` L4, `c12m85-a100-1` A100); `docs/hpc_guide.md` rewritten for the Burst cluster (T07).
 - Core dependencies are now CPU-only; torch, transformers, peft, bitsandbytes and vllm moved to the
   `gpu` extra and Pyserini to the `pyserini` extra; CI installs `.[dev]` (T08).
 - Task IDs are now `T01`–`T35` instead of `M0-1` style, and statuses are `Todo`, `In Progress`,
