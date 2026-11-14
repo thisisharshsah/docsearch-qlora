@@ -46,8 +46,9 @@ Types: `feat`, `fix`, `exp` (runs and their logs), `docs`, `test`, `refactor`, `
   with its configs, commit and Slurm job ID; [docs/experiments/README.md](docs/experiments/README.md)
   covers run notes.
 - Latency and memory numbers come only from `slurm/bench_l4.sbatch`.
-- Never commit data, checkpoints, results, Slurm logs, `.env` or tokens; `.gitignore` keeps them
-  out.
+- Commit every run's outputs with its run note: `results/metrics/*.json`, the dev and test run
+  files in `results/runs/` and the Slurm log in `logs/`. Never commit data, training groups,
+  checkpoints, `.env` or tokens; `.gitignore` keeps them out, and the scripts rebuild them.
 
 ## Where things go
 

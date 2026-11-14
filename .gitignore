@@ -5,6 +5,11 @@ checkpoints/*
 !checkpoints/.gitkeep
 results/*
 !results/.gitkeep
+# Small results are kept in git: metrics, and run files for dev and test.
+# The BM25 train run is large and only feeds the training data, so it is rebuilt instead.
+!results/metrics/
+!results/runs/
+results/runs/*/*_train.trec
 
 # Secrets
 .env
@@ -23,7 +28,6 @@ dist/
 .ipynb_checkpoints/
 
 # Slurm logs
-logs/
 slurm-*.out
 
 # OS / editors

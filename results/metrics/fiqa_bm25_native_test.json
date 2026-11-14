@@ -1,0 +1,10 @@
+{
+  "split": "test",
+  "results": {
+    "results/runs/fiqa/bm25_native_test.trec": {
+      "nDCG@10": 0.2362662637585238,
+      "R@100": 0.5394174626813513,
+      "MRR@10": 0.2962730256711738
+    }
+  }
+}

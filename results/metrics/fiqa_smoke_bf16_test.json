@@ -1,0 +1,34 @@
+{
+  "tag": "smoke_bf16",
+  "dataset": "fiqa",
+  "split": "test",
+  "model": "Qwen/Qwen3-1.7B",
+  "adapter": null,
+  "precision": "bf16",
+  "candidates": 100,
+  "batch_size": 32,
+  "memory_budget_gb": 24.0,
+  "metrics": {
+    "nDCG@10": 0.01958258506999356,
+    "R@100": 0.40714285714285714,
+    "MRR@10": 0.05555555555555556
+  },
+  "bm25_metrics_same_queries": {
+    "nDCG@10": 0.1290562273034223,
+    "R@100": 0.40714285714285714,
+    "MRR@10": 0.25
+  },
+  "timing": {
+    "device": "NVIDIA A100-SXM4-40GB",
+    "queries": 5,
+    "pairs": 500,
+    "seconds": 6.51,
+    "docs_per_sec": 76.8,
+    "latency_p50_ms": 1334.1121739999835,
+    "latency_p95_ms": 1394.5547780000425,
+    "peak_gpu_mem_gb": 5.92,
+    "peak_gpu_reserved_gb": 7.19
+  },
+  "commit": "unknown",
+  "host": "b-19-194"
+}

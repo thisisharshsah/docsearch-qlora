@@ -28,8 +28,8 @@ the run note, the `results/<run ID>/` folder and the log row. Runs within a swee
 3. **Submit** with the templates in `slurm/` (see the [HPC guide](../hpc_guide.md)): training on
    an A100 with `slurm/train_a100.sbatch`, latency and memory on an L4 with
    `slurm/bench_l4.sbatch`. Note the job ID.
-4. **Keep outputs** under `results/<run ID>/` on /scratch; `results/` is gitignored. Copy back
-   only what the report needs.
+4. **Keep outputs in the repo:** copy the metrics JSON, the dev or test run file and the Slurm log
+   from /scratch into `results/` and `logs/`, and commit them with the run note.
 5. **Record** the results in the run note, add a row to [the log](../experiments.md) and push. Failed runs get a row too, with the reason in the note.
 
 ## Rules
