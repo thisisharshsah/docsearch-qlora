@@ -11,7 +11,7 @@ within one nDCG@10 point of RankLLaMA-13B on FiQA, then SciFact and ACORD.
 | FiQA data, BM25, scoring, training data | Run on CPU; BM25 test nDCG@10 0.236 |
 | Zero-shot reranking with Qwen3-1.7B | Run once on a Burst A100; test nDCG@10 0.177 |
 | QLoRA training (`scripts/train.py`) | Tested on CPU with a tiny model only |
-| Slurm templates (`slurm/`) | Not run yet |
+| Slurm templates (`slurm/`) | GPU test job run on an A100; the others not run yet |
 | Benchmark (`scripts/benchmark.py`) and vLLM serving | Not written yet |
 
 ## Setup
@@ -57,7 +57,7 @@ python scripts/build_training_data.py --dataset configs/datasets/fiqa.yaml
 src/docsearch/   data, retrieval, evaluation, reranking and training code
 configs/         dataset, model and training settings
 scripts/         the entry points above
-slurm/           Slurm job templates for Burst (not run yet)
+slurm/           Slurm job templates for Burst (only the GPU test job has run)
 tests/           unit tests
 docs/            HPC guide, experiment log and run notes, reports
 ```

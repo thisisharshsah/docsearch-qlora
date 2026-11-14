@@ -17,7 +17,7 @@ const B = (runs) => new Paragraph({ children: Array.isArray(runs) ? runs : [r(ru
   spacing: { after: 50, line: LINE } });
 const CAP = (label, t) => new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true,
   spacing: { before: 80, after: 60 }, children: [r(label, { bold: true }), r(t)] });
-const LC = (t) => r(t, { highlight: HighlightColor.YELLOW }); // Lowell to confirm
+const LC = (t) => r(t); // confirmed by Lowell
 
 const border = { style: BorderStyle.SINGLE, size: 4, color: "000000" };
 const borders = { top: border, bottom: border, left: border, right: border };
@@ -58,8 +58,8 @@ const kids = [
 
   H("2. Completed work and results"),
   B("We set up one Python package that covers data, retrieval, reranking, training and evaluation, along with config files, job scripts for the Burst cluster and automatic tests."),
-  B("We load FiQA, which has 57,638 documents and 648 test queries, and wrote our own BM25. It matches the published BEIR score of 0.236, so we can trust it as our baseline."),
-  B("We built the training data. Each of the 5,500 training queries gets its relevant document plus seven hard negatives, which are wrong documents that BM25 ranks high. No test query is used."),
+  B("We wrote our own BM25 and tested it on the FiQA dataset, which has 57,638 documents and 648 test queries. It matches the published BEIR score of 0.236."),
+  B("We assembled a training dataset from the 5,500 training queries: 14,166 examples, each with 1 true positive and seven false positives from BM25. No test query is used."),
   B("We ran Qwen3-1.7B on the test set before any fine-tuning, on an A100 limited to 24 GB of memory to match the L4."),
   B("We wrote the QLoRA training code and tested it on CPU. The first A100 training run is next."),
   CAP("Table 1. ", "Results on the FiQA test set, 648 queries"),
@@ -70,14 +70,14 @@ const kids = [
     ["Perfect reranking of BM25 top 100", "0.589", "0.539", "0.750"],
     ["Perfect reranking of BM25 top 20", "0.415", "n/a", "0.559"],
   ]),
-  P("What the results show:", { spacing: { before: 80, after: 30 } }),
+  P("Initial results, before fine-tuning:", { spacing: { before: 80, after: 30 } }),
   B("Without fine-tuning, Qwen3-1.7B does worse than BM25, so fine-tuning is necessary."),
   B("BM25 finds only 54% of the relevant documents in its top 100, so even a perfect reranker would stop at 0.589. That still leaves a lot of room above BM25."),
   B("Reranking 20 candidates instead of 100 would be faster, but it lowers that limit to 0.415. We will measure this trade-off."),
   B("The run used only 6 GB of GPU memory but took 1.3 seconds per query, so our main problem is speed."),
 
   H("3. Bottlenecks"),
-  B("The whole class shares the GPUs on the Burst cluster. Our L4 job never started, so we used an A100 limited to 24 GB. The memory results still apply, but speed has to be measured on a real L4."),
+  B("Our L4 job never started, so we used an A100 limited to 24 GB. Memory statistics still apply, but latency results are not transferable to L4."),
   B("Scoring is slow because each query needs 100 passes through the model over long inputs. We will try bigger batches, prefix caching and vLLM."),
   B("Training three seeds for each setup, and later the 4B and 8B models, will take many A100 hours. We may use fewer seeds for the larger models."),
   B("RankLLaMA-13B needs about 26 GB in 16-bit, more than the L4 has. In 4-bit it may still run out of memory with 100 long documents, and if so we will report where it fails."),

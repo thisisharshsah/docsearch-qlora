@@ -42,9 +42,23 @@ python scripts/rerank.py --dataset configs/datasets/fiqa.yaml --model configs/mo
 `--memory-budget-gb 24` caps GPU memory at the L4's 24 GB while running on an A100. The run file goes
 to `results/runs/fiqa/` and the scores and timings to `results/metrics/`.
 
+## Batch jobs
+
+`sbatch` works from the terminal of any Jupyter session, including a CPU-only one (partition
+`n2c48m24`, 0 GPUs). Submit from the repo root and create `logs/` first, since Slurm writes the job
+output there:
+
+```bash
+cd /scratch/$USER/docsearch-qlora
+mkdir -p logs
+sbatch --partition=c12m85-a100-1 slurm/smoke_gpu.sbatch   # GPU and environment check on an A100
+squeue -u $USER
+cat logs/dsq-smoke-<jobid>.out
+```
+
+Run so far: `slurm/smoke_gpu.sbatch` on an A100. The other templates have not been run yet.
+
 ## Not tried yet
 
-- Submitting the templates in `slurm/` with `sbatch`. sbatch is not available inside the Open
-  OnDemand sessions; it should work from the Burst login node (`ssh <netid>@login.torch.hpc.nyu.edu`,
-  then `ssh burst`).
-- The L4 partition, SSH access, Pyserini and vLLM.
+- The L4 partition: our L4 test job got a node, then went back to the queue and never ran.
+- SSH access, Pyserini and vLLM.
