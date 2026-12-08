@@ -14,6 +14,9 @@ within one nDCG@10 point of RankLLaMA-13B on FiQA, then SciFact and ACORD.
 | Slurm templates (`slurm/`) | GPU test job run on an A100; the others not run yet |
 | Benchmark (`scripts/benchmark.py`) and vLLM serving | Not written yet |
 
+`scripts/benchmark.py` and `src/docsearch/serving/` are placeholders and are not implemented yet,
+so the L4 benchmark and vLLM serving have not been run.
+
 ## Setup
 
 Python 3.11 with [uv](https://docs.astral.sh/uv/):

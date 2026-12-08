@@ -13,7 +13,8 @@ line under Unreleased; a release moves those lines under a new version heading.
 - QLoRA / LoRA training of the reranker (`docsearch.training`, `scripts/train.py`): softmax loss over
   each query's positive and BM25 hard negatives; saves the adapter and `run_info.json` (loss curve,
   time, peak memory, dev metrics); `--smoke` runs 50 steps. `slurm/train_a100.sbatch` takes `SMOKE`
-  and `SEED` and builds the training data on first use. Tested on CPU only so far (T13).
+  and `SEED` and builds the training data on first use. A100 smoke run passed on Burst (job 66162:
+  50 steps, loss 1.84 to 1.04, adapter saved, dev nDCG@10 0.277 on 20 queries) (T13).
 - Yes/no relevance prompt and P(yes) score (`docsearch.reranking.prompt`) and a batched reranker
   with bf16/8-bit/4-bit bases, optional LoRA adapter, per-query latency and peak GPU memory;
   `scripts/rerank.py` writes the run, metrics and timings (T12, T16).
