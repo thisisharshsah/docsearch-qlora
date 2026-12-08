@@ -4,33 +4,33 @@
 # Areas match TEAM.md. Replace the CHANGE_ME handles with GitHub handles (task T04).
 
 # Default for everything not listed below
-*                               @CHANGE_ME_member1 @CHANGE_ME_member2
+*                               @thisisharshsah @CHANGE_ME_member2
 
 # Data
-/src/docsearch/data/            @CHANGE_ME_member1 @CHANGE_ME_member2
-/configs/datasets/              @CHANGE_ME_member1 @CHANGE_ME_member2
+/src/docsearch/data/            @thisisharshsah @CHANGE_ME_member2
+/configs/datasets/              @thisisharshsah @CHANGE_ME_member2
 
 # Retrieval (BM25)
-/src/docsearch/retrieval/       @CHANGE_ME_member1 @CHANGE_ME_member2
-/scripts/retrieve_bm25.py       @CHANGE_ME_member1 @CHANGE_ME_member2
+/src/docsearch/retrieval/       @thisisharshsah @CHANGE_ME_member2
+/scripts/retrieve_bm25.py       @thisisharshsah @CHANGE_ME_member2
 
 # Evaluation
-/src/docsearch/evaluation/      @CHANGE_ME_member1 @CHANGE_ME_member2
-/scripts/evaluate.py            @CHANGE_ME_member1 @CHANGE_ME_member2
+/src/docsearch/evaluation/      @thisisharshsah @CHANGE_ME_member2
+/scripts/evaluate.py            @thisisharshsah @CHANGE_ME_member2
 
 # Reranking
-/src/docsearch/reranking/       @CHANGE_ME_member2 @CHANGE_ME_member1
-/scripts/rerank.py              @CHANGE_ME_member2 @CHANGE_ME_member1
-/configs/models/                @CHANGE_ME_member2 @CHANGE_ME_member1
+/src/docsearch/reranking/       @CHANGE_ME_member2 @thisisharshsah
+/scripts/rerank.py              @CHANGE_ME_member2 @thisisharshsah
+/configs/models/                @CHANGE_ME_member2 @thisisharshsah
 
 # Training
-/src/docsearch/training/        @CHANGE_ME_member2 @CHANGE_ME_member1
-/scripts/train.py               @CHANGE_ME_member2 @CHANGE_ME_member1
-/configs/training/              @CHANGE_ME_member2 @CHANGE_ME_member1
-/slurm/train_a100.sbatch        @CHANGE_ME_member2 @CHANGE_ME_member1
+/src/docsearch/training/        @CHANGE_ME_member2 @thisisharshsah
+/scripts/train.py               @CHANGE_ME_member2 @thisisharshsah
+/configs/training/              @CHANGE_ME_member2 @thisisharshsah
+/slurm/train_a100.sbatch        @CHANGE_ME_member2 @thisisharshsah
 
 # Serving and benchmarks
-/src/docsearch/serving/         @CHANGE_ME_member1 @CHANGE_ME_member2
-/scripts/benchmark.py           @CHANGE_ME_member1 @CHANGE_ME_member2
-/configs/benchmark/             @CHANGE_ME_member1 @CHANGE_ME_member2
-/slurm/bench_l4.sbatch          @CHANGE_ME_member1 @CHANGE_ME_member2
+/src/docsearch/serving/         @thisisharshsah @CHANGE_ME_member2
+/scripts/benchmark.py           @thisisharshsah @CHANGE_ME_member2
+/configs/benchmark/             @thisisharshsah @CHANGE_ME_member2
+/slurm/bench_l4.sbatch          @thisisharshsah @CHANGE_ME_member2

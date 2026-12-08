@@ -14,8 +14,8 @@ and in [.github/CODEOWNERS](.github/CODEOWNERS) the same.
 
 | Name | GitHub handle | Role | Owns | Backup for |
 | --- | --- | --- | --- | --- |
-| Harsh Kumar Sah | `@CHANGE_ME_member1` | CHANGE_ME, e.g. retrieval, evaluation and L4 performance | Data, retrieval, evaluation, serving and benchmarks | Reranking, training |
-| Lowell Camp | `@CHANGE_ME_member2` | CHANGE_ME, e.g. modeling and training | Reranking, training | Data, retrieval, evaluation, serving and benchmarks |
+| Harsh Kumar Sah | `@thisisharshsah` | Retrieval, evaluation and L4 performance | Data, retrieval, evaluation, serving and benchmarks | Reranking, training |
+| Lowell Camp | `@CHANGE_ME_member2` | Modeling and training | Reranking, training | Data, retrieval, evaluation, serving and benchmarks |
 
 Owning an area means keeping its code, configs and tests consistent, knowing its open tasks and
 reviewing any pull request that touches it. It doesn't reserve the work: anyone can take any task
@@ -28,12 +28,12 @@ kickoff, then update CODEOWNERS to match.
 
 | Area | Paths | Owner | Backup | Milestones |
 | --- | --- | --- | --- | --- |
-| Data | `src/docsearch/data/`, `configs/datasets/` | `@CHANGE_ME_member1` | `@CHANGE_ME_member2` | M1, M6 |
-| Retrieval (BM25) | `src/docsearch/retrieval/`, `scripts/retrieve_bm25.py` | `@CHANGE_ME_member1` | `@CHANGE_ME_member2` | M1, M6 |
-| Evaluation | `src/docsearch/evaluation/`, `scripts/score_run.py` | `@CHANGE_ME_member1` | `@CHANGE_ME_member2` | M1, M3 |
-| Reranking | `src/docsearch/reranking/`, `scripts/rerank.py`, `configs/models/` | `@CHANGE_ME_member2` | `@CHANGE_ME_member1` | M2, M3 |
-| Training | `src/docsearch/training/`, `scripts/train.py`, `configs/training/`, `slurm/train_a100.sbatch` | `@CHANGE_ME_member2` | `@CHANGE_ME_member1` | M2, M6 |
-| Serving and benchmarks | `src/docsearch/serving/`, `scripts/benchmark.py`, `configs/benchmark/`, `slurm/bench_l4.sbatch` | `@CHANGE_ME_member1` | `@CHANGE_ME_member2` | M4, M5 |
+| Data | `src/docsearch/data/`, `configs/datasets/` | `@thisisharshsah` | `@CHANGE_ME_member2` | M1, M6 |
+| Retrieval (BM25) | `src/docsearch/retrieval/`, `scripts/retrieve_bm25.py` | `@thisisharshsah` | `@CHANGE_ME_member2` | M1, M6 |
+| Evaluation | `src/docsearch/evaluation/`, `scripts/score_run.py` | `@thisisharshsah` | `@CHANGE_ME_member2` | M1, M3 |
+| Reranking | `src/docsearch/reranking/`, `scripts/rerank.py`, `configs/models/` | `@CHANGE_ME_member2` | `@thisisharshsah` | M2, M3 |
+| Training | `src/docsearch/training/`, `scripts/train.py`, `configs/training/`, `slurm/train_a100.sbatch` | `@CHANGE_ME_member2` | `@thisisharshsah` | M2, M6 |
+| Serving and benchmarks | `src/docsearch/serving/`, `scripts/benchmark.py`, `configs/benchmark/`, `slurm/bench_l4.sbatch` | `@thisisharshsah` | `@CHANGE_ME_member2` | M4, M5 |
 | Everything else | `docs/`, `tests/`, `.github/`, `TASKS.md` and the rest | Whole team | — | M0, M7 |
 
 ## Responsibilities
