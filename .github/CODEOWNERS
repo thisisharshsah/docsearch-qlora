@@ -4,33 +4,33 @@
 # Areas match TEAM.md. Replace the CHANGE_ME handles with GitHub handles (task T04).
 
 # Default for everything not listed below
-*                               @thisisharshsah @CHANGE_ME_member2
+*                               @thisisharshsah @camplowell
 
 # Data
-/src/docsearch/data/            @thisisharshsah @CHANGE_ME_member2
-/configs/datasets/              @thisisharshsah @CHANGE_ME_member2
+/src/docsearch/data/            @thisisharshsah @camplowell
+/configs/datasets/              @thisisharshsah @camplowell
 
 # Retrieval (BM25)
-/src/docsearch/retrieval/       @thisisharshsah @CHANGE_ME_member2
-/scripts/retrieve_bm25.py       @thisisharshsah @CHANGE_ME_member2
+/src/docsearch/retrieval/       @thisisharshsah @camplowell
+/scripts/retrieve_bm25.py       @thisisharshsah @camplowell
 
 # Evaluation
-/src/docsearch/evaluation/      @thisisharshsah @CHANGE_ME_member2
-/scripts/evaluate.py            @thisisharshsah @CHANGE_ME_member2
+/src/docsearch/evaluation/      @thisisharshsah @camplowell
+/scripts/evaluate.py            @thisisharshsah @camplowell
 
 # Reranking
-/src/docsearch/reranking/       @CHANGE_ME_member2 @thisisharshsah
-/scripts/rerank.py              @CHANGE_ME_member2 @thisisharshsah
-/configs/models/                @CHANGE_ME_member2 @thisisharshsah
+/src/docsearch/reranking/       @camplowell @thisisharshsah
+/scripts/rerank.py              @camplowell @thisisharshsah
+/configs/models/                @camplowell @thisisharshsah
 
 # Training
-/src/docsearch/training/        @CHANGE_ME_member2 @thisisharshsah
-/scripts/train.py               @CHANGE_ME_member2 @thisisharshsah
-/configs/training/              @CHANGE_ME_member2 @thisisharshsah
-/slurm/train_a100.sbatch        @CHANGE_ME_member2 @thisisharshsah
+/src/docsearch/training/        @camplowell @thisisharshsah
+/scripts/train.py               @camplowell @thisisharshsah
+/configs/training/              @camplowell @thisisharshsah
+/slurm/train_a100.sbatch        @camplowell @thisisharshsah
 
 # Serving and benchmarks
-/src/docsearch/serving/         @thisisharshsah @CHANGE_ME_member2
-/scripts/benchmark.py           @thisisharshsah @CHANGE_ME_member2
-/configs/benchmark/             @thisisharshsah @CHANGE_ME_member2
-/slurm/bench_l4.sbatch          @thisisharshsah @CHANGE_ME_member2
+/src/docsearch/serving/         @thisisharshsah @camplowell
+/scripts/benchmark.py           @thisisharshsah @camplowell
+/configs/benchmark/             @thisisharshsah @camplowell
+/slurm/bench_l4.sbatch          @thisisharshsah @camplowell
