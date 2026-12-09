@@ -11,6 +11,7 @@ within one nDCG@10 point of RankLLaMA-13B on FiQA, then SciFact and ACORD.
 | FiQA data, BM25, scoring, training data | Run on CPU; BM25 test nDCG@10 0.236 |
 | Zero-shot reranking with Qwen3-1.7B | Run once on a Burst A100; test nDCG@10 0.177 |
 | Cross-encoder (cross-encoder/ms-marco-MiniLM-L6-v2), reranking the BM25 top 100 | Run once on a Colab T4; test (648 queries) nDCG@10 0.349, MRR@10 0.422, R@100 0.539 |
+| Reranking with the fine-tuned QLoRA Qwen3-1.7B | Eval job queued on a Burst A100 (job 67935); result pending |
 | QLoRA training (`scripts/train.py`) | Tested on CPU with a tiny model only |
 | Slurm templates (`slurm/`) | GPU test job run on an A100; the others not run yet |
 | Benchmark (`scripts/benchmark.py`) and vLLM serving | Not written yet |
@@ -25,11 +26,12 @@ so the L4 benchmark and vLLM serving have not been run.
 Python 3.11 with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv venv -p 3.11 .venv
+uv sync --extra dev
 source .venv/bin/activate
-uv pip install -e ".[dev]"
 make lint test
 ```
+
+Run `uv sync --extra dev` before running the tests. Plain `uv sync` removes the dev tools, including pytest.
 
 On the GPU nodes, install `".[gpu]"` instead, as in [docs/hpc_guide.md](docs/hpc_guide.md).
 
