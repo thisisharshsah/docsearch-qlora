@@ -1,0 +1,33 @@
+{
+  "tag": "ce_msmarco_minilm_l6",
+  "dataset": "fiqa",
+  "split": "test",
+  "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "model_type": "cross_encoder",
+  "candidates": 100,
+  "batch_size": 64,
+  "max_length": 512,
+  "metrics": {
+    "nDCG@10": 0.34867077385619444,
+    "R@100": 0.5394174626813516,
+    "MRR@10": 0.4221566970409563
+  },
+  "bm25_metrics_same_queries": {
+    "nDCG@10": 0.23626626375852378,
+    "R@100": 0.5394174626813516,
+    "MRR@10": 0.2962730256711738
+  },
+  "timing": {
+    "device": "Tesla T4",
+    "queries": 648,
+    "pairs": 64800,
+    "seconds": 358.88,
+    "docs_per_sec": 180.6,
+    "latency_p50_ms": 544.9364579999383,
+    "latency_p95_ms": 664.9954150000212,
+    "peak_gpu_mem_gb": 0.62,
+    "peak_gpu_reserved_gb": 0.82
+  },
+  "commit": "colab-notebook",
+  "host": "Google Colab"
+}
