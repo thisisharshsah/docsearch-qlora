@@ -10,6 +10,7 @@ line under Unreleased; a release moves those lines under a new version heading.
 
 ### Added
 
+- Fine-tuned reranker result on FiQA test: Qwen3-1.7B with the seed42 QLoRA adapter, reranking the BM25 top 100 on 648 queries, reaches nDCG@10 0.433 (BM25 0.236), MRR@10 0.528 (BM25 0.296) and R@100 0.539, 1 seed, Burst A100 job 69475 (T17).
 - QLoRA / LoRA training of the reranker (`docsearch.training`, `scripts/train.py`): softmax loss over
   each query's positive and BM25 hard negatives; saves the adapter and `run_info.json` (loss curve,
   time, peak memory, dev metrics); `--smoke` runs 50 steps. `slurm/train_a100.sbatch` takes `SMOKE`

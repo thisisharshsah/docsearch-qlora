@@ -11,9 +11,9 @@ within one nDCG@10 point of RankLLaMA-13B on FiQA, then SciFact and ACORD.
 | FiQA data, BM25, scoring, training data | Run on CPU; BM25 test nDCG@10 0.236 |
 | Zero-shot reranking with Qwen3-1.7B | Run once on a Burst A100; test nDCG@10 0.177 |
 | Cross-encoder (cross-encoder/ms-marco-MiniLM-L6-v2), reranking the BM25 top 100 | Run once on a Colab T4; test (648 queries) nDCG@10 0.349, MRR@10 0.422, R@100 0.539 |
-| Reranking with the fine-tuned QLoRA Qwen3-1.7B | Eval job queued on a Burst A100 (job 67935); result pending |
-| QLoRA training (`scripts/train.py`) | Tested on CPU with a tiny model only |
-| Slurm templates (`slurm/`) | GPU test job run on an A100; the others not run yet |
+| Reranking with the fine-tuned QLoRA Qwen3-1.7B | Done, nDCG@10 0.433 |
+| QLoRA training (`scripts/train.py`) | Seed 42 QLoRA adapter for Qwen3-1.7B trained on a Burst A100; the 50-step smoke run (job 66162) peaked at 17.45 GB |
+| Slurm templates (`slurm/`) | Run on a Burst A100: GPU test (`smoke_gpu.sbatch`, job 31651), training (`train_a100.sbatch`, smoke job 66162 and the seed 42 run) and reranking (`rerank.sbatch`, job 69475); `bench_l4.sbatch` and `rerank_cross_encoder.sbatch` not run yet |
 | Benchmark (`scripts/benchmark.py`) and vLLM serving | Not written yet |
 
 Cross-encoder timing was measured on a Colab T4, not the L4, so only its accuracy numbers are comparable.
