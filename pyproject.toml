@@ -31,6 +31,8 @@ gpu = [
 serving = ["vllm>=0.8"]
 # Lucene BM25 reference backend; needs Java 21.
 pyserini = ["pyserini>=0.24"]
+# Cross-encoder baselines (e.g. MS MARCO MiniLM) for third-party comparison.
+baselines = ["sentence-transformers>=3.0"]
 dev = [
     "pytest>=8.0",
     "ruff>=0.5",
