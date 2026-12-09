@@ -41,6 +41,7 @@ line under Unreleased; a release moves those lines under a new version heading.
 
 ### Changed
 
+- README completed for the final submission: project description, "Milestones and status", example commands for every step run so far (CPU, training, reranking and the sbatch jobs), a "Results" section with a results table and observations, and the code structure.
 - `scripts/evaluate.py` is now `scripts/score_run.py`: it only scores run files that already exist.
 - vLLM moved from the `gpu` extra to a new `serving` extra; `accelerate` added to `gpu`.
 - README and HPC guide cut down to steps we have actually run; the rest is listed as not tried.
